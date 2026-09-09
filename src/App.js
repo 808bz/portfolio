@@ -1,5 +1,5 @@
 import content from './content.json'
-const { CONTENT, PROJECTS, EXPERIENCE, ABOUT, CONTACT, FOOTER, CB_CASE, SENTIMENT_CASE, GAME_CASE, HERO } = content
+const { CONTENT, PROJECTS, EXPERIENCE, ABOUT, CONTACT, FOOTER, CB_CASE, SENTIMENT_CASE, GAME_CASE, MC_CASE, STARRAIL_CASE, HERO } = content
 
 const BASE = import.meta.env.BASE_URL
 
@@ -20,7 +20,11 @@ export function App(lang, route = '#/') {
         ? CbCase(SENTIMENT_CASE, project, L)
         : project.slug === 'game-live-ops'
           ? CbCase(GAME_CASE, project, L)
-          : CaseStudy(project, L)
+          : project.slug === 'minecraft-ecosystem'
+            ? CbCase(MC_CASE, project, L)
+            : project.slug === 'starrail-koc'
+              ? CbCase(STARRAIL_CASE, project, L)
+              : CaseStudy(project, L)
     : Home(L)
 
   return `
@@ -29,6 +33,46 @@ export function App(lang, route = '#/') {
       ${view}
     </main>
     ${Footer(L)}
+    ${DeckModal(L)}
+  `
+}
+
+function DeckModal(L) {
+  const cn = PROJECTS.length
+  const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+  const cards = PROJECTS.map((p, i) => {
+    const o = p.outcome || {}
+    return `
+    <div class="deck-modal__card" data-href="#/project/${p.slug}">
+      <div class="deck-modal__card-top">
+        <span class="deck-modal__kicker">${L(p.category)}</span>
+        <span class="deck-modal__num">${p.no}</span>
+      </div>
+      <h4 class="deck-modal__title">${L(p.title)}</h4>
+      <p class="deck-modal__brief">${L(p.brief)}</p>
+      <div class="deck-modal__footer">
+        <span class="deck-modal__metric">${o.value || p.no}</span>
+        <span class="deck-modal__sub">${o.caption ? L(o.caption) : ''}</span>
+        <span class="deck-modal__roman">${roman[i] || String(i + 1)}</span>
+      </div>
+    </div>`
+  }).join('')
+  return `
+  <div class="deck-modal" data-deck-modal role="dialog" aria-modal="true" aria-label="${L({ zh: '塔罗牌盒', en: 'Tarot deck' })}">
+    <div class="deck-modal__backdrop" data-deck-close></div>
+    <div class="deck-modal__panel">
+      <div class="deck-modal__head">
+        <div>
+          <span class="deck-modal__eyebrow">${L({ zh: 'TAROT DECK BOX', en: 'TAROT DECK BOX' })}</span>
+          <h3 class="deck-modal__heading">${L({ zh: '塔罗牌盒 · 全牌检视', en: 'Tarot Deck · Full spread' })}</h3>
+        </div>
+        <button class="deck-modal__close" type="button" data-deck-close aria-label="Close">✕ ${L({ zh: '关闭', en: 'Close' })}</button>
+      </div>
+      <div class="deck-modal__grid">
+        ${cards}
+      </div>
+    </div>
+  </div>
   `
 }
 
@@ -38,7 +82,8 @@ function img(file) {
 
 function Nav(lang) {
   const L = (v) => v[lang]
-  const sections = [
+  const links = [
+    { label: L({ zh: '首页', en: 'Home' }), hash: '#/' },
     { id: 'work', label: L(CONTENT.navWork), hash: '#/work' },
     { id: 'about', label: L(CONTENT.navAbout), hash: '#/about' },
     { id: 'contact', label: L(CONTENT.navContact), hash: '#/contact' },
@@ -46,9 +91,8 @@ function Nav(lang) {
   return `
   <header class="nav">
     <div class="container nav__inner">
-      <a href="#/" class="nav__brand">${L(CONTENT.brand)}</a>
       <nav class="nav__right" aria-label="Primary">
-        ${sections.map((s) => `<a class="nav__link" href="${s.hash}">${s.label}</a>`).join('')}
+        ${links.map((s) => `<a class="nav__link" href="${s.hash}">${s.label}</a>`).join('')}
         <button class="nav__toggle" data-lang-toggle>${L(CONTENT.langLabel)}</button>
       </nav>
     </div>
@@ -67,19 +111,46 @@ function Hero(L) {
     `--hero-stmt-color:${s.statementColor}`,
     `--hero-stmt-size:${s.statementSize}px`,
   ].join(';')
-  const tags = (H.tags || []).map((t, i) => `<span class="hero-tag hero-tag--${i + 1}">${L(t)}</span>`).join('')
+  const tags = (H.tags || [])
+    .map(
+      (t, i) => `
+    <div class="hero-tag-box hero-tag-box--${i + 1}">
+      <span class="hero-tag hero-tag--${i + 1}">
+        <span class="hero-tag__tri" aria-hidden="true"></span>
+        <span class="hero-tag__t hero-tag__t--w">${L(t)}</span>
+        <span class="hero-tag__t hero-tag__t--r" aria-hidden="true">${L(t)}</span>
+        <span class="hero-tag__t hero-tag__t--r--stroke" aria-hidden="true">${L(t)}</span>
+      </span>
+    </div>`
+    )
+    .join('')
+  const badge = L(H.badge)
+  const role = L(H.tagline)
+  const stmt = L(CONTENT.statement)
   return `
   <section class="hero" id="hero" style="${style}">
+    <video class="hero__video" autoplay muted playsinline loop aria-hidden="true"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4"></video>
     <div class="container">
       <div class="hero__grid">
         <div class="hero__left">
-          <h1 class="hero__name" data-reveal data-reveal-delay="1">${L(CONTENT.brand)}</h1>
-          <p class="hero__tagline" data-reveal data-reveal-delay="2">${L(H.tagline)}</p>
+          <span class="hero__badge" data-reveal>
+            <svg class="hero__badge-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/>
+            </svg>
+            ${badge}
+          </span>
+          <div class="hero__name-mask" data-reveal="mask" data-reveal-delay="1">
+            <h1 class="hero__name">${L(CONTENT.brand)}</h1>
+          </div>
           <div class="hero__statement" data-reveal data-reveal-delay="2">
-            <p>${L(CONTENT.statement)}</p>
+            <p>${stmt}</p>
           </div>
         </div>
         <div class="hero__right" data-reveal data-reveal-delay="2">${tags}</div>
+      </div>
+      <div class="hero__divider" data-reveal data-reveal-delay="2">
+        <div class="hero__divider-rule"></div>
       </div>
     </div>
   </section>
@@ -97,38 +168,96 @@ function Home(L) {
 }
 
 function Work(L) {
+  const title = L(CONTENT.selectedWork)
+  const note = L({ zh: '鼠标悬停翻牌 · 点击卡牌查看详情', en: 'Hover to flip · Click a card for details' })
+  const cn = PROJECTS.length
   return `
   <section id="work" class="work">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">${PROJECTS.length} Projects</p>
-        <h2 class="h2">${L(CONTENT.selectedWork)}</h2>
+        <p class="eyebrow">${cn} Projects</p>
+        <h2 class="h2">${title}</h2>
       </div>
-      ${PROJECTS.map((p) => ProjectItem(p, L)).join('')}
+
+      <div class="work__deck" data-reveal>
+        <div class="work__stage" id="work-stage">
+          <svg class="work__orbits" viewBox="0 0 960 560" preserveAspectRatio="none" aria-hidden="true">
+            <ellipse cx="480" cy="280" rx="430" ry="76" fill="none" stroke="#9aa0ab" stroke-width="1.8" stroke-dasharray="6 6" stroke-opacity="0.30"/>
+            <ellipse cx="480" cy="280" rx="262" ry="47" fill="none" stroke="#7d7d83" stroke-width="1" stroke-opacity="0.18"/>
+            <line x1="50" y1="280" x2="910" y2="280" stroke="#7d7d83" stroke-width="0.8" stroke-dasharray="2 4" stroke-opacity="0.20"/>
+            <circle cx="50" cy="280" r="3" fill="#9aa0ab"/>
+            <circle cx="910" cy="280" r="3" fill="#9aa0ab"/>
+          </svg>
+
+          <div class="work__moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z" fill="#f2f2f4"/>
+            </svg>
+          </div>
+
+          <div class="work__cards" id="work-cards">
+            ${PROJECTS.map((p, i) => WorkCard(p, L, i)).join('')}
+          </div>
+        </div>
+        <p class="work__deck-note">${note}</p>
+        <div class="work__deck-btn">
+          <button class="hero__btn work__deck-btn-main" type="button" data-open-deck>
+            <span>${L({ zh: '塔罗牌盒', en: 'Tarot Deck' })}</span>
+            <span class="hero__btn-arrow">↗</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
   `
 }
 
-function ProjectItem(p, L) {
+function WorkCard(p, L, i) {
+  const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][i] || String(i + 1)
+  const o = p.outcome || {}
   return `
-  <article class="project">
-    <a class="project__link" href="#/project/${p.slug}">
-      <div class="project__head" data-reveal>
-        <span class="project__no">${p.no}</span>
-        <span class="project__cat">${L(p.category)}</span>
-      </div>
-      ${Visual(p, L, 'figure--ratio-169')}
-      <div class="project__card" data-reveal>
-        <h3 class="project__title">${L(p.title)}</h3>
-        <p class="project__desc">${L(p.brief)}</p>
-        <div class="project__meta">
-          <span class="tag">${L(p.category)}</span>
-          <span class="project__cta">${L(CONTENT.viewCase)}</span>
+  <div class="work__card" data-slug="${p.slug}" data-index="${i}" data-href="#/project/${p.slug}">
+    <div class="work__flipper">
+      <div class="work__face work__face--back">
+        <div class="work__card-back">
+          <div class="work__card-back-in">
+            <div class="work__card-back-svg">
+              <svg viewBox="0 0 170 250" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="168" height="248" stroke="#d6dae2" stroke-width="1"/>
+              <rect x="5" y="5" width="160" height="240" stroke="#9aa0ab" stroke-width="0.75" stroke-dasharray="3 3"/>
+              <circle class="orbit" cx="85" cy="125" r="34"/>
+              <circle class="orbit orbit--accent" cx="85" cy="125" r="28"/>
+              <circle class="dot" cx="85" cy="125" r="6"/>
+              <path class="bar" d="M85 82 L85 168 M42 125 L128 125 M54 94 L116 156 M54 156 L116 94"/>
+              <path class="moon-crescent" d="M70 34 A 15 15 0 0 0 100 34 A 10 10 0 0 1 70 34 Z"/>
+              <path class="moon-crescent" d="M70 216 A 15 15 0 0 1 100 216 A 10 10 0 0 0 70 216 Z"/>
+              <polygon points="16,16 22,22 16,28 10,22" fill="#9aa0ab"/>
+              <polygon points="154,16 160,22 154,28 148,22" fill="#9aa0ab"/>
+              <polygon points="16,222 22,228 16,234 10,228" fill="#9aa0ab"/>
+              <polygon points="154,222 160,228 154,234 148,228" fill="#9aa0ab"/>
+              <line x1="85" y1="44" x2="85" y2="82" stroke="#d6dae2" stroke-width="0.75" stroke-dasharray="2 2"/>
+              <line x1="85" y1="168" x2="85" y2="206" stroke="#d6dae2" stroke-width="0.75" stroke-dasharray="2 2"/>
+            </svg>
+            </div>
+          </div>
         </div>
       </div>
-    </a>
-  </article>
+      <div class="work__face work__face--front">
+        <div class="work__card-front">
+          <div>
+            <span class="work__card-kicker">${L(p.category)}</span>
+            <span class="work__card-num">${p.no}</span>
+            <h3 class="work__card-title">${L(p.title)}</h3>
+          </div>
+          <div class="work__card-footer">
+            <span class="work__card-metric">${o.value || p.no}</span>
+            <p class="work__card-sub">${o.caption ? L(o.caption) : ''}</p>
+            <div class="work__card-roman">${roman}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   `
 }
 
@@ -236,7 +365,6 @@ function AboutSection(L) {
       <p class="about__body" data-reveal data-reveal-delay="2">${L(ABOUT.body)}</p>
       <div class="about__meta" data-reveal>
         <p class="about__edu">${L(ABOUT.education)} <span class="muted">· ${L(ABOUT.period)}</span></p>
-        <p class="about__games">${L(ABOUT.games)}</p>
       </div>
       <div class="skills" data-reveal>${skills}</div>
     </div>
@@ -343,6 +471,38 @@ function FlowStrip(flow, L) {
   `
 }
 
+/* 时序箭头（版本时间轴）：一排节点 + 箭头推进，像 PPT 的版本演进 */
+function CbTimelineV(st, L) {
+  const items = (st.timeline || [])
+    .map(
+      (t) => `
+    <div class="cb-tl__item">
+      <span class="cb-tl__tag">${L(t.tag)}</span>
+      <h3 class="cb-tl__t">${L(t.t)}</h3>
+      <p class="cb-tl__d">${L(t.d)}</p>
+    </div>`
+    )
+    .join('<span class="cb-tl__arrow" aria-hidden="true">→</span>')
+  return `<div class="cb-tl">${items}</div>
+  ${st.summary ? `<p class="cb-insight">${L(st.summary)}</p>` : ''}`
+}
+
+/* 金字塔分层激励：三层梯形堆叠，塔尖=头部、塔基=尾部 */
+function CbPyramidV(st, L) {
+  const tiers = (st.pyramid || [])
+    .map(
+      (p, i) => `
+    <div class="cb-pyr__tier cb-pyr__tier--${i + 1}">
+      <span class="cb-pyr__tag">${L(p.t)}</span>
+      <span class="cb-pyr__kind">${L(p.kind)}</span>
+      <span class="cb-pyr__goal">${L(p.goal)}</span>
+    </div>`
+    )
+    .join('')
+  return `<div class="cb-pyr">${tiers}</div>
+  ${st.summary ? `<p class="cb-insight">${L(st.summary)}</p>` : ''}`
+}
+
 function stageHead(st, L) {
   return `
   <div class="cb-sec__head">
@@ -354,14 +514,16 @@ function stageHead(st, L) {
 
 function renderStage(st, L) {
   let visual = ''
-  if (st.cases) visual = CbCasesV(st, L)
+  if (st.pyramid) visual = CbPyramidV(st, L)
+  else if (st.timeline) visual = CbTimelineV(st, L)
+  else if (st.cases) visual = CbCasesV(st, L)
   else if (st.features) visual = CbWorkbenchV(st, L)
   else if (st.pains) visual = CbPainsV(st, L)
   else if (st.strategies) visual = CbQualityV(st, L)
   else if (st.example) visual = CbExampleV(st, L)
   else if (st.flow) visual = FlowStrip(st.flow, L)
   else if (st.stats) visual = CbStatsV(st, L)
-  if (st.image && !st.cases && !st.features && !st.pains && !st.strategies && !st.example && !st.stats) {
+  if (st.image && !st.timeline && !st.pyramid && !st.cases && !st.features && !st.pains && !st.strategies && !st.example && !st.stats) {
     visual += FigureCB(st.image, st.imageCaption, L)
   }
   return `<section class="cb-sec" data-reveal>${stageHead(st, L)}${visual}</section>`
@@ -435,7 +597,7 @@ function CbWorkbenchV(st, L) {
     </div>`
     )
     .join('')}</div>
-  <p class="cb-insight">${L(st.summary)}</p>
+  ${st.summary ? `<p class="cb-insight">${L(st.summary)}</p>` : ''}
   ${FigureCB(st.image, st.imageCaption, L)}
   `
 }
@@ -460,8 +622,8 @@ function CbCasesV(st, L) {
     </div>`
     )
     .join('')}</div>
-  <p class="cb-loop">${L(st.loop)}</p>
-  <p class="cb-insight">${L(st.summary)}</p>
+  ${st.loop ? `<p class="cb-loop">${L(st.loop)}</p>` : ''}
+  ${st.summary ? `<p class="cb-insight">${L(st.summary)}</p>` : ''}
   `
 }
 
@@ -477,6 +639,7 @@ function CbPainsV(st, L) {
     </div>`
     )
     .join('')}</div>
+  ${st.summary ? `<p class="cb-insight">${L(st.summary)}</p>` : ''}
   ${FigureCB(st.image, st.imageCaption, L)}
   `
 }
@@ -488,6 +651,7 @@ function CbFinal(final, L) {
     <h2 class="cb-final__title">${L(final.title)}</h2>
     <p class="cb-body cb-final__body">${L(final.body)}</p>
     ${FlowStrip(final.flow, L)}
+    ${final.image ? FigureCB(final.image, final.imageCaption, L) : ''}
     <p class="cb-final__gain">${L(final.gain)}</p>
   </section>
   `

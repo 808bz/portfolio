@@ -2,7 +2,7 @@ import '@fontsource-variable/inter'
 import '@fontsource-variable/syne'
 import '@fontsource-variable/jetbrains-mono'
 import { App } from './App.js'
-import { initNav, initReveal } from './main.reveal.js'
+import { initNav, initReveal, initOrbit } from './main.reveal.js'
 import './style.css'
 
 document.documentElement.classList.add('js')
@@ -17,19 +17,62 @@ try {
 
 let route = location.hash || '#/'
 
+let cleanupOrbit = null
+let cleanupDeck = null
+
+function bindDeck() {
+  const modal = document.querySelector('[data-deck-modal]')
+  const openers = document.querySelectorAll('[data-open-deck]')
+  if (!modal) return
+  const open = () => {
+    modal.classList.add('is-open')
+    document.body.style.overflow = 'hidden'
+  }
+  const close = () => {
+    modal.classList.remove('is-open')
+    document.body.style.overflow = ''
+  }
+  const onClickCard = (card) => () => {
+    const href = card.dataset.href
+    close()
+    setTimeout(() => { window.location.hash = href }, 60)
+  }
+  openers.forEach((b) => b.addEventListener('click', open))
+  modal.querySelectorAll('[data-deck-close]').forEach((b) => b.addEventListener('click', close))
+  modal.querySelectorAll('[data-href]').forEach((card) => {
+    card.addEventListener('click', onClickCard(card))
+  })
+  // Esc 关闭
+  const onKey = (e) => { if (e.key === 'Escape') close() }
+  window.addEventListener('keydown', onKey)
+  return () => window.removeEventListener('keydown', onKey)
+}
+
 function render() {
   appEl.innerHTML = App(lang, route)
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
+  if (cleanupOrbit) { cleanupOrbit(); cleanupOrbit = null }
+  if (cleanupDeck) { cleanupDeck(); cleanupDeck = null }
   initNav()
   initReveal()
+  cleanupDeck = bindDeck() || null
+  // 首页视图（含作品区轨道）适用于「非项目详情」的任何路由（含 #/work 这类锚点回跳）
+  const isHomeView = !route.startsWith('#/project/')
+  if (isHomeView) {
+    cleanupOrbit = initOrbit()
+  }
 
-  if (route === '#/' || route === '' || route.startsWith('#/project/')) {
+  // 回到主页/首次进入时，清除可能残留的 body overflow 锁定
+  document.body.style.overflow = ''
+  const isTop = route === '#/' || route === '' || route.startsWith('#/project/')
+  if (isTop) {
     scrollTopInstant()
   } else {
+    // #/work、#/about、#/contact 等：Home 里滚动到对应区块
     const id = route.slice(2)
     requestAnimationFrame(() => {
       const el = document.getElementById(id)
-      if (el) el.scrollIntoView()
+      if (el) el.scrollIntoView({ block: 'start' })
     })
   }
 }

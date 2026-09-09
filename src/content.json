@@ -29,8 +29,8 @@
       "en": "中文"
     },
     "selectedWork": {
-      "zh": "精选作品",
-      "en": "Selected Work"
+      "zh": "引力精选",
+      "en": "Gravity Select"
     },
     "viewCase": {
       "zh": "查看案例 →",
@@ -434,8 +434,8 @@
       "en": "Between content and product, turning operations into a reusable method."
     },
     "body": {
-      "zh": "内容运营出身，长期深耕游戏内容生态，熟悉 KOC / 达人合作、活动策划与数据复盘；同时具备 AI 产品落地能力，能从 0 到 1 把想法做成可运行的工具。关注玩家分层、UGC 与创作者体系，习惯用数据和复盘驱动每次迭代。",
-      "en": "Started in content operations and long centered on game content ecosystems — close to KOC/creator partnerships, campaign design and data review; also able to ship AI products from 0 to 1 into running tools. Keen on player segmentation, UGC and creator systems, and always driving iteration with data."
+      "zh": "聚焦游戏内容生态与新媒体运营，具备抖音 / B站内容运营、KOC / 达人合作、游戏活动策划与数据复盘等实践经验；同时具备 AI 产品 0-1 落地能力，能够从需求洞察、产品设计到工具实现，将实际运营问题转化为可运行、可迭代的产品。关注 UGC、创作者生态与用户反馈，习惯通过数据与复盘持续优化内容及运营策略。",
+      "en": "Focused on game content ecosystems and new-media operations — hands-on across Douyin / Bilibili content ops, KOC/creator partnerships, event design and data review. Also able to ship AI products from 0 to 1, moving from need insight and product design to working, iterable tools that turn real ops problems into runnable products. Close to UGC, creator ecosystems and user feedback, and always refining content and ops strategy through data and review."
     },
     "education": {
       "zh": "中国计量大学 · 应用物理学 · 本科",
@@ -1662,5 +1662,717 @@
     "glowOpacity": 0.2,
     "bgTone": 0,
     "align": "left"
+  },
+  "MC_CASE": {
+    "hero": {
+      "kicker": {
+        "zh": "案例研究 · 项目 04",
+        "en": "Case Study · Project 04"
+      },
+      "title": {
+        "zh": "一款没有教程的游戏，凭什么让人玩十年？",
+        "en": "A game with no tutorial — why do people play it for a decade?"
+      },
+      "sub": {
+        "zh": "四个维度拆解《我的世界》的长线生态：玩家、UGC、版本、传播。",
+        "en": "Four lenses on Minecraft’s long-run ecosystem: players, UGC, versions, reach."
+      },
+      "intro": {
+        "zh": "很多人以为《我的世界》的成功靠“自由建造”，但拆到底会发现，它真正厉害的是“官方搭台、玩家唱戏”这套生态逻辑：不用教玩家怎么玩，而是给每类玩家一条能一直玩下去的路。这篇用四个维度把它拆开，看里面的运营方法能不能平移。",
+        "en": "Most credit Minecraft’s success to “free building,” but the deeper logic is a “platform sets the stage, players perform” ecosystem: instead of teaching players how to play, it hands each type a path to keep going. Four lenses below, to see whether the ops method transfers."
+      },
+      "tags": [
+        {
+          "zh": "游戏生态",
+          "en": "Game Ecosystem"
+        },
+        {
+          "zh": "用户分层",
+          "en": "Player Segmentation"
+        },
+        {
+          "zh": "长线运营",
+          "en": "Long-run Ops"
+        }
+      ],
+      "role": {
+        "zh": "生态与用户分析",
+        "en": "Ecosystem & User Analysis"
+      },
+      "context": {
+        "zh": "独立研究 / 方法论沉淀",
+        "en": "Independent research / Method"
+      }
+    },
+    "stages": [
+      {
+        "no": "01",
+        "kicker": {
+          "zh": "玩家",
+          "en": "Players"
+        },
+        "title": {
+          "zh": "不教玩家怎么玩，而是给每类人一条能玩下去的路。",
+          "en": "Don’t teach play — give every type a path to keep going."
+        },
+        "body": {
+          "zh": "玩家的动机不是一句话。用创造 / 探索 / 生存 / 社交四个维度切开工，会发现每种动机对应的官方动作完全不一样。",
+          "en": "Player motives aren’t one line. Split by create / explore / survive / social and the official move behind each is entirely different."
+        },
+        "pains": [
+          {
+            "n": "01",
+            "t": {
+              "zh": "创造型",
+              "en": "Curator"
+            },
+            "d": {
+              "zh": "表达欲、成就感 → 建城市、红石机械、像素画。官方策略：不断更新全新材质的建筑方块、推出新的红石元件。",
+              "en": "Expression & achievement → building cities, redstone, pixel art. Official: new block textures, new redstone parts."
+            }
+          },
+          {
+            "n": "02",
+            "t": {
+              "zh": "探索型",
+              "en": "Explorer"
+            },
+            "d": {
+              "zh": "好奇心、收集欲 → 找神殿、下界 / 末地、打成就。官方策略：不断推出新地形新建筑、新的物品和成就。",
+              "en": "Curiosity & collecting → temples, Nether/End, achievements. Official: new terrain & structures, new items & achievements."
+            }
+          },
+          {
+            "n": "03",
+            "t": {
+              "zh": "生存型",
+              "en": "Survivalist"
+            },
+            "d": {
+              "zh": "挑战欲、掌控感 → 生存、速通挑战、跑酷解密。官方策略：强化生存与挑战类内容。",
+              "en": "Challenge & control → survival, speedrun, parkour puzzles. Official: deepen survival and challenge content."
+            }
+          },
+          {
+            "n": "04",
+            "t": {
+              "zh": "社交型",
+              "en": "Social"
+            },
+            "d": {
+              "zh": "归属感、分享欲 → 联机、开服、拍视频。官方策略：优化联机体验、社区活动、服务器生态。",
+              "en": "Belonging & sharing → multiplayer, servers, videos. Official: smoother multiplayer, community events, server ecosystem."
+            }
+          }
+        ],
+        "summary": {
+          "zh": "平移到运营：不是替用户做决定，而是给用户足够多的“选择路径”。",
+          "en": "Translated to ops: don’t decide for users — give them enough “choice paths.”"
+        }
+      },
+      {
+        "no": "02",
+        "kicker": {
+          "zh": "UGC",
+          "en": "UGC"
+        },
+        "title": {
+          "zh": "官方的活，是让玩家自己动起来。",
+          "en": "The platform’s job is to get players moving themselves."
+        },
+        "body": {
+          "zh": "UGC 生态不是平台生产内容，而是平台搭台、玩家唱戏。拆成三层看：自建生态、二创反哺、内容裂变。",
+          "en": "UGC isn’t the platform making content — it’s the platform hosting and players performing. Three layers: self-built servers, derivative creation, creator-led spread."
+        },
+        "features": [
+          {
+            "n": "01",
+            "t": {
+              "zh": "自建生态",
+              "en": "Self-built"
+            },
+            "d": {
+              "zh": "玩家自发组建服务器、设定规则、举办活动，形成自治的社区。",
+              "en": "Players self-organize servers, set rules, run events — an autonomous community."
+            }
+          },
+          {
+            "n": "02",
+            "t": {
+              "zh": "二创反哺",
+              "en": "Derivative"
+            },
+            "d": {
+              "zh": "玩家制作 Mod、皮肤包、地图，形成庞大的二创生态，反过来养活游戏。",
+              "en": "Players make Mods, skins, maps — a huge derivative ecosystem that feeds the game back."
+            }
+          },
+          {
+            "n": "03",
+            "t": {
+              "zh": "内容裂变",
+              "en": "Creator spread"
+            },
+            "d": {
+              "zh": "无数主播和创作者靠游戏吃饭，持续为游戏引流，形成自增长飞轮。",
+              "en": "Countless streamers and creators earn a living off it, continuously pulling in reach."
+            }
+          }
+        ],
+        "summary": {
+          "zh": "运营的重心不是自己生产内容，而是激励玩家生产、建立规则让玩家自我管理、给创作者提供变现与曝光通道。",
+          "en": "The focus isn’t producing content yourself — it’s incentivizing player creation, setting rules for self-management, and giving creators monetization and exposure channels."
+        }
+      },
+      {
+        "no": "03",
+        "kicker": {
+          "zh": "版本",
+          "en": "Versions"
+        },
+        "title": {
+          "zh": "每次更新，都制造一个“社交货币”。",
+          "en": "Every update mints a “social currency.”"
+        },
+        "body": {
+          "zh": "内容的“枯竭”是长线游戏玩家流失的主因。Minecraft 的做法是：保持定期更新，且每次更新有一个“核心话题点”，让更新本身成为社交货币。",
+          "en": "Content depletion is the main driver of churn in long-run games. Minecraft keeps a steady update cadence, and each update has one “core talking point” — making the update itself a social currency."
+        },
+        "timeline": [
+          {
+            "tag": {
+              "zh": "1.16",
+              "en": "1.16"
+            },
+            "t": {
+              "zh": "下界更新",
+              "en": "Nether Update"
+            },
+            "d": {
+              "zh": "唤醒老玩家回流，重新点燃对下界的热情。",
+              "en": "Woke old players to return, reigniting interest in the Nether."
+            }
+          },
+          {
+            "tag": {
+              "zh": "1.17–1.18",
+              "en": "1.17–1.18"
+            },
+            "t": {
+              "zh": "洞穴与山崖",
+              "en": "Caves & Cliffs"
+            },
+            "d": {
+              "zh": "彻底改变垂直地形结构，大幅拉动话题度。",
+              "en": "Overhauled vertical terrain, driving major conversation."
+            }
+          },
+          {
+            "tag": {
+              "zh": "1.20",
+              "en": "1.20"
+            },
+            "t": {
+              "zh": "轨迹与故事",
+              "en": "Trails & Tales"
+            },
+            "d": {
+              "zh": "增加探索深度，吸引创作者回来讲新故事。",
+              "en": "Added exploration depth, pulling creators back to tell new stories."
+            }
+          },
+          {
+            "tag": {
+              "zh": "1.21",
+              "en": "1.21"
+            },
+            "t": {
+              "zh": "棘巧试炼",
+              "en": "Tricky Trials"
+            },
+            "d": {
+              "zh": "增加战斗挑战，延长后期游戏时长。",
+              "en": "Added combat challenge, extending endgame playtime."
+            }
+          }
+        ]
+      },
+      {
+        "no": "04",
+        "kicker": {
+          "zh": "传播",
+          "en": "Reach"
+        },
+        "title": {
+          "zh": "好的运营，是把游戏做成一个“社交话题”。",
+          "en": "Good ops turns the game into a “social topic.”"
+        },
+        "body": {
+          "zh": "不止盯游戏内数据，而是覆盖全平台、绑定社媒，让玩家不光想玩，还想“晒”和“讨论”。",
+          "en": "Beyond in-game numbers — cover all platforms and bind social, so players not only want to play but want to share and discuss."
+        },
+        "features": [
+          {
+            "n": "01",
+            "t": {
+              "zh": "全平台覆盖",
+              "en": "All-platform"
+            },
+            "d": {
+              "zh": "横跨 PC / 主机 / 手机端，与 Twitch、YouTube、B站等直播与视频平台紧密连结。",
+              "en": "Across PC / console / mobile, tightly tied to Twitch, YouTube, Bilibili."
+            }
+          },
+          {
+            "n": "02",
+            "t": {
+              "zh": "高辨识度自带传播",
+              "en": "Built-in shareability"
+            },
+            "d": {
+              "zh": "独特的像素风辨识度极高，建造过程天然适合短视频切片传播。",
+              "en": "Distinct pixel art is instantly recognizable; building naturally clips into short videos."
+            }
+          },
+          {
+            "n": "03",
+            "t": {
+              "zh": "发布会式事件",
+              "en": "Launch-style event"
+            },
+            "d": {
+              "zh": "Minecraft Live 造势，官方主动扶持创作者，把版本更新打造成全网社媒狂欢。",
+              "en": "Minecraft Live hype, official creator support, turning updates into a social-media carnival."
+            }
+          }
+        ]
+      }
+    ],
+    "final": {
+      "kicker": {
+        "zh": "最后",
+        "en": "Final"
+      },
+      "title": {
+        "zh": "一图流的封面，其实是这四个维度的缩影。",
+        "en": "The one-image cover is really these four dimensions in miniature."
+      },
+      "body": {
+        "zh": "这张一图流把“官方搭台、玩家唱戏”浓缩在一张图上：玩家分层、UGC 自治、版本迭代、多平台传播——四条线共同撑起一个十年长青的生态。运营要学会的，是把这套“给选择路径、让玩家自己动”的逻辑，平移到自己手上。",
+        "en": "The cover condensed “platform stages, players perform” into one image: player tiers, UGC autonomy, version cadence, multi-platform reach — four lines holding up a decade-long ecosystem. The ops lesson is learning to transfer this “give choice paths, let players move themselves” logic to your own hands."
+      },
+      "flow": [
+        {
+          "zh": "玩家分层",
+          "en": "Player tiers"
+        },
+        {
+          "zh": "UGC 自主",
+          "en": "UGC autonomy"
+        },
+        {
+          "zh": "版本迭代",
+          "en": "Version cadence"
+        },
+        {
+          "zh": "平台传播",
+          "en": "Platform reach"
+        }
+      ],
+      "gain": {
+        "zh": "最大的收获是把“玩家为什么留下来”从一句抽象的话，拆成了四个可观察、可复用的维度。以后无论看什么游戏生态，都能用这套框架去拆。",
+        "en": "The real takeaway is turning “why do players stay” from an abstraction into four observable, reusable lenses — a framework I can apply to any game ecosystem."
+      },
+      "image": "chatgptimage2026年8月27日20_13_58-1787832854327.png",
+      "imageCaption": {
+        "zh": "《我的世界》运营生态一图流",
+        "en": "Minecraft ecosystem one-pager"
+      }
+    }
+  },
+  "STARRAIL_CASE": {
+    "hero": {
+      "kicker": {
+        "zh": "案例研究 · 项目 05",
+        "en": "Case Study · Project 05"
+      },
+      "title": {
+        "zh": "一套可落地的 KOC 达人矩阵，把一次宣发做成一个闭环。",
+        "en": "An actionable KOC creator matrix that turns one campaign into a closed loop."
+      },
+      "sub": {
+        "zh": "面向《崩坏：星穹铁道》的达人运营方案模拟：筛选、内容、宣发、激励、复盘。",
+        "en": "A KOC ops simulation for Honkai: Star Rail — screening, content, release, incentives, review."
+      },
+      "intro": {
+        "zh": "给一款大DAU二次元游戏设计达人运营，最难的不是\"找达人\"，而是把筛选、内容、宣发、激励、复盘串成一个能反复跑的闭环。这份方案模拟把每个环节拆开：怎么筛人、按什么赛道选题、用什么节奏投放、怎么激励分层、最后用什么指标复盘迭代。",
+        "en": "KOC ops for a high-DAU anime game isn’t about finding creators — it’s about stringing screening, content, release, incentives and review into a repeatable loop. This simulation breaks down each step: how to screen, which tracks to brief, what cadence to run, how to incentivize by tier, and which metrics to review."
+      },
+      "tags": [
+        {
+          "zh": "达人运营",
+          "en": "Creator Ops"
+        },
+        {
+          "zh": "内容矩阵",
+          "en": "Content Matrix"
+        },
+        {
+          "zh": "数据评估",
+          "en": "Measurement"
+        }
+      ],
+      "role": {
+        "zh": "策略模拟 · 全链路方案设计",
+        "en": "Strategy Simulation · Full-loop Design"
+      },
+      "context": {
+        "zh": "模拟方案 / KOC 达人矩阵运营",
+        "en": "Simulation / KOC creator matrix ops"
+      }
+    },
+    "stages": [
+      {
+        "no": "01",
+        "kicker": {
+          "zh": "筛选",
+          "en": "Screen"
+        },
+        "title": {
+          "zh": "KOC 不是谁火选谁，而是按\"垂直度 × 影响力 × 画像\"筛。",
+          "en": "Pick KOCs by verticality × influence × fit, not by who’s hottest."
+        },
+        "body": {
+          "zh": "达人的性价比取决于三个维度：内容垂直度决定他是不是\"懂行\"的人，平台影响力决定能覆盖多少人，粉丝画像匹配度决定这些人是不是目标用户。三者在同一套标准下量化，才能筛出真正值得投入的创作者。",
+          "en": "A creator’s cost-effectiveness rests on three dimensions: content verticality (is this person in the field), platform influence (how far they reach), and audience fit (are those the users we want). Quantifying all three under one standard surfaces the creators worth investing in."
+        },
+        "features": [
+          {
+            "n": "01",
+            "t": {
+              "zh": "内容垂直度",
+              "en": "Verticality"
+            },
+            "d": {
+              "zh": "近 30 天星穹铁道 / 米哈游相关内容占比 > 70%；优先硬核攻略（深渊配队）、剧情考据、高质量二创（整活 / 手书）类。",
+              "en": ">70% Star Rail / miHoYo content in the last 30 days; prioritize hardcore guides (MoC team comps), lore deep-dives, high-quality fanwork (memes / hand-drawn)."
+            }
+          },
+          {
+            "n": "02",
+            "t": {
+              "zh": "平台影响力",
+              "en": "Influence"
+            },
+            "d": {
+              "zh": "锁定 5k–5w 粉的初中级 KOC（性价比最高）；互动看赞播比（> 5%）与完播率，而非只看播放量。",
+              "en": "Target junior-mid creators at 5k–5w followers (best value); judge by like-to-view ratio (>5%) and completion, not raw plays."
+            }
+          },
+          {
+            "n": "03",
+            "t": {
+              "zh": "粉丝画像匹配",
+              "en": "Audience fit"
+            },
+            "d": {
+              "zh": "粉丝需带\"二次元 / 回合制 / RPG\"强关联标签；核心 18–25 岁，特定卡池（流萤、砂金）可定向筛比例更高的创作者。",
+              "en": "Fans should carry \"anime / turn-based / RPG\" tags; core 18–25, and specific banners (Firefly, Aventurine) can target creators with skewed gender split."
+            }
+          }
+        ]
+      },
+      {
+        "no": "02",
+        "kicker": {
+          "zh": "内容",
+          "en": "Content"
+        },
+        "title": {
+          "zh": "一条赛道守一类用户：攻略留存、考据口碑、二创破圈。",
+          "en": "One track, one goal: guides retain, lore builds rep, fanwork breaks out."
+        },
+        "body": {
+          "zh": "内容不是一张大网，而是三条各司其职的赛道：硬核攻略降低上手门槛、留住活跃玩家；剧情考据拔高文化属性、沉淀口碑；娱乐二创用趣味破圈、拉新泛二次元。三线并行，才能同时覆盖留存、口碑与增长。",
+          "en": "Content isn’t one big net — it’s three tracks with distinct jobs: hardcore guides lower the barrier and hold active players; lore deep-dives raise the cultural ceiling and build reputation; entertainment fanwork uses humor to break out and pull new light-anime users. Run in parallel to cover retention, reputation and growth at once."
+        },
+        "features": [
+          {
+            "n": "01",
+            "t": {
+              "zh": "硬核攻略",
+              "en": "Guides"
+            },
+            "d": {
+              "zh": "数值排轴计算党、高难本攻略党。新角色光锥 / 遗器最优搭配、满星平民配队、模拟宇宙逃课打法。目的：降门槛、增强黏性。",
+              "en": "For theorycrafters and high-difficulty clears. Light-cone/relic max builds, budget full-star comps, SU cheesing. Goal: lower barrier, raise stickiness."
+            }
+          },
+          {
+            "n": "02",
+            "t": {
+              "zh": "剧情考据",
+              "en": "Lore"
+            },
+            "d": {
+              "zh": "剧情解析 UP 主、设定挖掘党。Reaction、星神设定、星球历史、彩蛋与隐藏语音。目的：拔高文化属性、引发情感共鸣。",
+              "en": "For story analysts and lore diggers. Reactions, Aeon lore, world history, easter eggs and hidden voicelines. Goal: raise cultural value, spark emotional resonance."
+            }
+          },
+          {
+            "n": "03",
+            "t": {
+              "zh": "娱乐二创",
+              "en": "Fanwork"
+            },
+            "d": {
+              "zh": "搞笑整活、画师、手书 / cosplay。抽卡记录、鬼畜视频、同人手书、角色仿妆。目的：破圈曝光、吸引泛二次元。",
+              "en": "For meme-makers, artists, hand-drawn & cosplay. Gacha logs, parody edits, fan shorts, cosplay. Goal: breakout reach, attract light-anime users."
+            }
+          }
+        ]
+      },
+      {
+        "no": "03",
+        "kicker": {
+          "zh": "节奏",
+          "en": "Cadence"
+        },
+        "title": {
+          "zh": "一个限五角色，三场战役：预热 40% · 爆发 40% · 沉淀 20%。",
+          "en": "One limited 5-star, three phases: warm-up 40% · peak 40% · settle 20%."
+        },
+        "body": {
+          "zh": "宣发不是一次性轰炸，而是跟着玩家的心路走：上线前一周用考据和 Reaction 拉满期待，卡池刚开用抽卡和极速养成引爆热度，上线一周后用深渊攻略收尾沉淀。每一次内容投放都对应玩家当下的状态。",
+          "en": "Release isn’t one blast — it follows the player’s arc: a week before, lore and Reactions build anticipation; when the banner opens, gacha pulls and fast-build one-pagers ignite heat; a week in, MoC guides close it out. Every push matches where players are right now."
+        },
+        "timeline": [
+          {
+            "tag": {
+              "zh": "预热造势 40%",
+              "en": "Warm-up 40%"
+            },
+            "t": {
+              "zh": "拉满期待",
+              "en": "Build hype"
+            },
+            "d": {
+              "zh": "主推剧情考据、Reaction 与角色 Cos。目标：社区种草。（上线前 1 周）",
+              "en": "Lead with lore, Reactions and cosplay. Goal: seed the community. (1 week pre-launch)"
+            }
+          },
+          {
+            "tag": {
+              "zh": "爆发转化 40%",
+              "en": "Peak 40%"
+            },
+            "t": {
+              "zh": "引爆热度",
+              "en": "Ignite"
+            },
+            "d": {
+              "zh": "主推沉浸式抽卡与极速养成一图流。目标：刺激流水。（卡池上线 1–3 天）",
+              "en": "Lead with immersive pulls and fast-build one-pagers. Goal: drive revenue. (Days 1–3)"
+            }
+          },
+          {
+            "tag": {
+              "zh": "沉淀期 20%",
+              "en": "Settle 20%"
+            },
+            "t": {
+              "zh": "稳固留存",
+              "en": "Retain"
+            },
+            "d": {
+              "zh": "主推深渊 / 高难平民攻略。目标：降低门槛、稳固留存。（上线 1 周后）",
+              "en": "Lead with MoC / budget clears. Goal: lower barrier, lock retention. (1 week after)"
+            }
+          }
+        ]
+      },
+      {
+        "no": "04",
+        "kicker": {
+          "zh": "激励",
+          "en": "Incentive"
+        },
+        "title": {
+          "zh": "金字塔分层激励：萌新给资源、腰部给流量、头部给地位。",
+          "en": "Tiered incentives: resources for newbies, reach for mid, status for top."
+        },
+        "body": {
+          "zh": "不同层级的达人卡点不同，激励也得分层：尾部缺启动成本，给游戏内资源和奖金包降低创作门槛；腰部缺破圈机会，给测试服资格和官方翻牌引流；头部要的是身份和回报，给认证、邀约和高预算商单。",
+          "en": "Each tier hits a different wall, so incentives must be tiers too: tail lacks startup cost — give in-game resources and bonus pools to lower the barrier; mid lacks breakout — give test-server access and official reposts; head wants status and pay — give verification, invites and high-budget commissions."
+        },
+        "pyramid": [
+          {
+            "t": {
+              "zh": "头部核心 KOC",
+              "en": "Head"
+            },
+            "kind": {
+              "zh": "认证 · 邀约 · 商单",
+              "en": "Verify · Invite · Commission"
+            },
+            "goal": {
+              "zh": "建立品牌忠诚，成为野生代言人。",
+              "en": "Build brand loyalty, become a de facto ambassador."
+            }
+          },
+          {
+            "t": {
+              "zh": "腰部潜力 KOC",
+              "en": "Mid"
+            },
+            "kind": {
+              "zh": "测试服 · 翻牌 · 流量券",
+              "en": "Test access · Repost · Traffic"
+            },
+            "goal": {
+              "zh": "突破流量瓶颈，产出有破圈潜力的爆款。",
+              "en": "Break the reach bottleneck, surface a break-out hit."
+            }
+          },
+          {
+            "t": {
+              "zh": "尾部萌新 KOC",
+              "en": "Tail"
+            },
+            "kind": {
+              "zh": "星琼 · 盲盒 · 奖金池",
+              "en": "Jade · Blind box · Pool"
+            },
+            "goal": {
+              "zh": "降低创作门槛，先让达人动起来、把产量做起来。",
+              "en": "Lower the barrier, get creators moving and volume up."
+            }
+          }
+        ]
+      },
+      {
+        "no": "05",
+        "kicker": {
+          "zh": "SOP",
+          "en": "SOP"
+        },
+        "title": {
+          "zh": "日常运营不是拍脑袋，而是三步标准化工作流。",
+          "en": "Day-to-day ops isn’t ad hoc — it’s a three-step SOP."
+        },
+        "body": {
+          "zh": "激励之外，更需要一套能天天跑的管理流程：先做热点洞察给达人选题框架，再围绕版本节点落地征稿和 1v1 对接到位，最后用数据报表复盘、反向校准选题。三步循环，让运营可持续而不是一次性的。",
+          "en": "Beyond incentives, you need a daily workflow: first mine hot topics to hand creators a briefing framework, then run call-for-content around version beats with 1v1 alignment, finally review with data reports to re-calibrate topics. A three-step loop keeps ops sustainable instead of one-off."
+        },
+        "flow": [
+          {
+            "zh": "热点洞察与策略赋能",
+            "en": "Trend insight & brief"
+          },
+          {
+            "zh": "跟进与活动落地",
+            "en": "Follow-through & activation"
+          },
+          {
+            "zh": "数据监控与迭代复盘",
+            "en": "Monitor & iterate"
+          }
+        ]
+      },
+      {
+        "no": "06",
+        "kicker": {
+          "zh": "复盘",
+          "en": "Review"
+        },
+        "title": {
+          "zh": "一套指标看三个层面：看曝光、看粘性、看落地。",
+          "en": "One measurement stack, three lenses: reach, stickiness, conversion."
+        },
+        "body": {
+          "zh": "做完不算完，要能用数据回答\"这次到底有没有用\"。三个层面各看一组核心指标：曝光看传播广度，粘性看互动深度，落地看兑换与拉活。横向比赛道、纵向比达人，把预算导向数据最好的方向。",
+          "en": "Done isn’t done until you can answer \"did it work.\" Three layers, three metric sets: reach for breadth, stickiness for engagement, conversion for redemption and reactivation. Compare tracks horizontally and creators vertically to steer budget toward what actually performs."
+        },
+        "features": [
+          {
+            "n": "01",
+            "t": {
+              "zh": "传播广度",
+              "en": "Reach"
+            },
+            "d": {
+              "zh": "看曝光。核心数据：总播放量、总曝光量，衡量这次宣发到底覆盖了多少人。",
+              "en": "Look at exposure. Key data: total plays, total impressions — how many people the push actually reached."
+            }
+          },
+          {
+            "n": "02",
+            "t": {
+              "zh": "互动深度",
+              "en": "Stickiness"
+            },
+            "d": {
+              "zh": "看粘性。核心数据：赞播比、评论率、完播率、弹幕数量，衡量内容是否真的让人沉浸。",
+              "en": "Look at engagement. Key data: like-to-view, comment rate, completion, danmaku count — whether content truly held people."
+            }
+          },
+          {
+            "n": "03",
+            "t": {
+              "zh": "转化效果",
+              "en": "Conversion"
+            },
+            "d": {
+              "zh": "看落地。核心数据：专属兑换码核销率、特定 Tag 阅读增量、达人引流下载 / 拉活点击率。",
+              "en": "Look at outcomes. Key data: code redemption rate, tag read growth, creator-driven download / reactivation CTR."
+            }
+          }
+        ]
+      }
+    ],
+    "final": {
+      "kicker": {
+        "zh": "最后",
+        "en": "Final"
+      },
+      "title": {
+        "zh": "KOC 运营的胜负，不在单场爆款，而在能不能跑成闭环。",
+        "en": "KOC ops wins not on one viral hit but on whether the loop closes."
+      },
+      "body": {
+        "zh": "这套方案的核心不是某一个聪明动作，而是把筛选、内容、宣发、激励、管理、复盘串成一条能反复循环的链路。它让\"选对人、做对内容、踩对节奏、给对激励、用对数据\"成为一个系统，而不是一次灵光。",
+        "en": "The point isn’t one clever move — it’s threading screening, content, release, incentive, management and review into a loop that runs over and over. It makes \"right people, right content, right cadence, right incentives, right data\" a system rather than a flash."
+      },
+      "flow": [
+        {
+          "zh": "筛选",
+          "en": "Screen"
+        },
+        {
+          "zh": "内容",
+          "en": "Content"
+        },
+        {
+          "zh": "宣发",
+          "en": "Release"
+        },
+        {
+          "zh": "激励",
+          "en": "Incentive"
+        },
+        {
+          "zh": "管理",
+          "en": "Manage"
+        },
+        {
+          "zh": "复盘",
+          "en": "Review"
+        }
+      ],
+      "gain": {
+        "zh": "最大的收获是把\"达人运营\"从一个模糊的岗位词，变成了一套有标准、有节奏、有指标、能迭代的完整方法论——任何一次具体活动都能套进去。",
+        "en": "The real takeaway is turning \"creator ops\" from a vague job title into a full method with standards, cadence, metrics and iteration — a template any specific campaign can drop into."
+      }
+    }
   }
 }

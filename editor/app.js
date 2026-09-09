@@ -134,6 +134,8 @@ function renderProjects() {
     'cb-biliagent': { prefix: 'CB_CASE', name: 'CB-BiliAgent' },
     'bili-sentiment': { prefix: 'SENTIMENT_CASE', name: 'B站评论舆情分析工具' },
     'game-live-ops': { prefix: 'GAME_CASE', name: '游戏直播赛事策划与全链路运营' },
+    'minecraft-ecosystem': { prefix: 'MC_CASE', name: '《我的世界》运营生态拆解' },
+    'starrail-koc': { prefix: 'STARRAIL_CASE', name: '《崩坏：星穹铁道》KOC 达人矩阵运营方案' },
   }
   return state.data.PROJECTS.map((p, i) => {
     const cm = CASE_MAP[p.slug]
