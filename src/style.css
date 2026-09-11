@@ -119,26 +119,36 @@ section { scroll-margin-top: 4.5rem; }
 
 /* ---------- 路由转场（View Transitions API） ---------- */
 /* 转场期间关掉 reveal 过渡，让首屏元素瞬时到位，保证新页面快照不是一片空白 */
-html.vt-instant [data-reveal] { transition: none !important; }
+html.vt-instant [data-reveal],
+html.frame-launching [data-reveal] { transition: none !important; }
 
 /* 底色兜底，避免旧页淡出后露出白底 */
 ::view-transition { background: var(--bg); }
 
-::view-transition-old(root) { animation: 240ms var(--ease-out) both vt-out; }
-::view-transition-new(root) { animation: 320ms var(--ease-out) 437ms both vt-in; }
+::view-transition-old(root) { animation: 340ms var(--ease-out) both vt-out; }
+::view-transition-new(root) { animation: 420ms var(--ease-out) both vt-in; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: scale(1.008); } }
 
-/* 点击塔罗牌：旧页先淡出 → 这张牌独自放大到铺满并停顿一下 → 再淡出，详情页最后浮现。
-   --card-zoom 由 JS 按卡牌位置算出「铺满视口」所需倍数。 */
-::view-transition-group(tarot-card) { animation-duration: 780ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-::view-transition-old(tarot-card) { animation: 780ms cubic-bezier(0.16, 1, 0.3, 1) both tarot-zoom; }
-@keyframes tarot-zoom {
-  0% { opacity: 1; transform: scale(1); }
-  36% { opacity: 1; transform: scale(var(--card-zoom, 4)); }
-  56% { opacity: 1; transform: scale(var(--card-zoom, 4)); }
-  100% { opacity: 0; transform: scale(calc(var(--card-zoom, 4) * 1.04)); }
+/* 点击塔罗牌：只有一圈边框，从卡牌的竖向比例舒展成整屏的横向比例，铺满后再淡出。
+   用真实 DOM 元素而非放大卡牌截图 —— 边框是矢量渲染，放大不糊、也没有牌面花纹。 */
+.page-frame {
+  position: fixed;
+  z-index: 9999;
+  box-sizing: border-box;
+  background: var(--bg);
+  border: 1px solid rgba(214, 218, 226, 0.85);
+  border-radius: 6px;
+  pointer-events: none;
+  transition:
+    left 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    top 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 640ms ease;
 }
+.page-frame.is-out { opacity: 0; }
 
 /* ---------- Navigation ---------- */
 .nav {
@@ -578,11 +588,6 @@ html[lang="en"] .hero-tag--5 { font-size: clamp(1.2rem, 2vw, 1.55rem); }
 .work__card:hover .work__flipper,
 .work__card.is-active .work__flipper {
   transform: rotateY(180deg);
-}
-/* 放大转场期间翻回背面：放大的牌面上只留纹样，不出现被撑大的标题文字 */
-.work__card.is-launching .work__flipper {
-  transform: rotateY(0deg) !important;
-  transition: transform 180ms var(--ease-out) !important;
 }
 .work__face {
   position: absolute;

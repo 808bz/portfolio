@@ -51,8 +51,11 @@ function bindDeck() {
 }
 
 function render() {
-  if (!document.startViewTransition || prefersReducedMotion) {
-    renderNow(false)
+  // 卡牌「边框舒展」路径自带浮层动画，跳过 View Transition，
+  // 但要 instantReveal：内容瞬时就位，再由边框淡出把它「缓缓浮现」出来。
+  const frameLaunching = document.documentElement.classList.contains('frame-launching')
+  if (!document.startViewTransition || prefersReducedMotion || frameLaunching) {
+    renderNow(frameLaunching)
     return
   }
   const t = document.startViewTransition(() => {

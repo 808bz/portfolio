@@ -105,27 +105,7 @@ export function initOrbit() {
       activeIndex = i
       cards.forEach((c, j) => c.classList.toggle('is-active', j === i))
       const href = card.dataset.href
-      if (href) {
-        // 给被点的牌一个独立转场名 + 算好「铺满视口」所需倍数，让它独自放大（见 style.css 的 tarot-zoom）
-        if (document.startViewTransition) {
-          const r = card.getBoundingClientRect()
-          const cx = r.left + r.width / 2
-          const cy = r.top + r.height / 2
-          const zoom = Math.max(
-            (2 * Math.max(cx, window.innerWidth - cx)) / r.width,
-            (2 * Math.max(cy, window.innerHeight - cy)) / r.height
-          )
-          document.documentElement.style.setProperty('--card-zoom', String(Math.min(zoom, 10).toFixed(2)))
-          card.style.viewTransitionName = 'tarot-card'
-          // 翻回背面：放大的牌面上只有纹样，不会出现被撑大的标题文字
-          card.classList.add('is-launching')
-          setTimeout(() => {
-            card.style.viewTransitionName = ''
-            card.classList.remove('is-launching')
-          }, 1400)
-        }
-        setTimeout(() => { window.location.hash = href }, 220)
-      }
+      if (href) launchCard(card, href)
     })
   })
 
@@ -154,4 +134,44 @@ export function initOrbit() {
     window.removeEventListener('pointercancel', handleUp)
     window.removeEventListener('resize', onResize)
   }
+}
+
+/* 点击塔罗牌：只留一圈边框，从卡牌的竖向比例舒展成整屏的横向比例；铺满后切换路由
+   （此时内容已瞬时就位），边框再淡出，让详情内容从后面缓缓浮现。
+   这条路径不走 View Transition —— 需要「只取边框」且长宽比能自由变化。 */
+function launchCard(card, href) {
+  const root = document.documentElement
+  if (root.classList.contains('frame-launching')) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.location.hash = href
+    return
+  }
+
+  const r = card.getBoundingClientRect()
+  const frame = document.createElement('div')
+  frame.className = 'page-frame'
+  frame.style.left = `${r.left}px`
+  frame.style.top = `${r.top}px`
+  frame.style.width = `${r.width}px`
+  frame.style.height = `${r.height}px`
+  document.body.appendChild(frame)
+  root.classList.add('frame-launching')
+
+  // 强制一次样式计算：新节点若不先「落地」初始尺寸，同帧修改不会触发 transition
+  void frame.offsetWidth
+  frame.style.left = '0px'
+  frame.style.top = '0px'
+  frame.style.width = '100vw'
+  frame.style.height = '100vh'
+  frame.style.borderRadius = '0px'
+
+  setTimeout(() => {
+    window.location.hash = href
+    frame.classList.add('is-out')
+  }, 560)
+
+  setTimeout(() => {
+    frame.remove()
+    root.classList.remove('frame-launching')
+  }, 1560)
 }
