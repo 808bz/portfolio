@@ -55,7 +55,7 @@ function render() {
   // 但要 instantReveal：内容瞬时就位，再由边框淡出把它「缓缓浮现」出来。
   const frameLaunching = document.documentElement.classList.contains('frame-launching')
   if (!document.startViewTransition || prefersReducedMotion || frameLaunching) {
-    renderNow(frameLaunching)
+    renderNow(frameLaunching, frameLaunching)
     return
   }
   const t = document.startViewTransition(() => {
@@ -68,16 +68,22 @@ function render() {
 }
 
 /* 转场期间把首屏内的元素直接置为可见：否则新页面快照时它们还是 opacity:0，
-   交叉淡入会淡成一片空白。配合 html.vt-instant 关掉过渡，做到瞬时可见。 */
-function revealInViewport() {
+   交叉淡入会淡成一片空白。配合 html.vt-instant / html.frame-launching 关掉过渡，做到瞬时可见。
+   all=true（卡牌边框路径）时连折叠线以下的也一并置为可见——该路径的入场交给
+   "睁眼"虚化动画，不再让任何元素事后从下方滑入。 */
+function revealNow(all) {
   const vh = window.innerHeight
   document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((el) => {
+    if (all) {
+      el.classList.add('is-visible')
+      return
+    }
     const r = el.getBoundingClientRect()
     if (r.top < vh && r.bottom > 0) el.classList.add('is-visible')
   })
 }
 
-function renderNow(instantReveal) {
+function renderNow(instantReveal, revealAll) {
   appEl.innerHTML = App(lang, route)
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
   if (cleanupOrbit) { cleanupOrbit(); cleanupOrbit = null }
@@ -104,7 +110,7 @@ function renderNow(instantReveal) {
       if (el) el.scrollIntoView({ block: 'start' })
     })
   }
-  if (instantReveal) revealInViewport()
+  if (instantReveal) revealNow(revealAll)
 }
 
 function scrollTopInstant() {

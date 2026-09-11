@@ -173,5 +173,5 @@ function launchCard(card, href) {
   setTimeout(() => {
     frame.remove()
     root.classList.remove('frame-launching')
-  }, 1560)
+  }, 2400)
 }
