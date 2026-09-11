@@ -106,10 +106,18 @@ export function initOrbit() {
       cards.forEach((c, j) => c.classList.toggle('is-active', j === i))
       const href = card.dataset.href
       if (href) {
-        // 给被点的牌一个独立的转场名，让它单独放大淡出（见 style.css 的 tarot-zoom）
+        // 给被点的牌一个独立转场名 + 算好「铺满视口」所需倍数，让它独自放大（见 style.css 的 tarot-zoom）
         if (document.startViewTransition) {
+          const r = card.getBoundingClientRect()
+          const cx = r.left + r.width / 2
+          const cy = r.top + r.height / 2
+          const zoom = Math.max(
+            (2 * Math.max(cx, window.innerWidth - cx)) / r.width,
+            (2 * Math.max(cy, window.innerHeight - cy)) / r.height
+          )
+          document.documentElement.style.setProperty('--card-zoom', String(Math.min(zoom, 10).toFixed(2)))
           card.style.viewTransitionName = 'tarot-card'
-          setTimeout(() => { card.style.viewTransitionName = '' }, 1200)
+          setTimeout(() => { card.style.viewTransitionName = '' }, 1400)
         }
         setTimeout(() => { window.location.hash = href }, 220)
       }

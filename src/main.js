@@ -59,7 +59,8 @@ function render() {
     document.documentElement.classList.add('vt-instant')
     renderNow(true)
   })
-  t.finished.finally(() => document.documentElement.classList.remove('vt-instant'))
+  // finished 在转场被跳过/中止时会 reject，这里吞掉，避免控制台噪声
+  t.finished.catch(() => {}).finally(() => document.documentElement.classList.remove('vt-instant'))
 }
 
 /* 转场期间把首屏内的元素直接置为可见：否则新页面快照时它们还是 opacity:0，
