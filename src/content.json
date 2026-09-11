@@ -358,6 +358,61 @@
       ],
       "image": "65fa04ca-fa2c-4423-b514-d1ab93d04989-1788004236444.png",
       "image2": null
+    },
+    {
+      "slug": "personal-accounts",
+      "no": "06",
+      "category": {
+        "zh": "内容运营",
+        "en": "Content Ops"
+      },
+      "title": {
+        "zh": "个人账号运营 · 双平台内容实践",
+        "en": "Personal Accounts · Two-platform Practice"
+      },
+      "brief": {
+        "zh": "独立运营抖音与 B 站两个内容账号：一个用数据找到爆款方向，一个用自制 AI 工具跑通内容线。",
+        "en": "Ran two content accounts solo — one found its breakout direction through data, the other powered by a self-built AI tool."
+      },
+      "roleShort": {
+        "zh": "内容策划 · 数据复盘",
+        "en": "Content · Data Review"
+      },
+      "roleFull": {
+        "zh": "独立负责选题、制作、发布与数据复盘：在抖音用数据验证内容方向，在 B 站用自制 AI 工具完成二创内容生产。",
+        "en": "Owned ideation, production, publishing and review — validating content direction with data on Douyin and producing fan-work with a self-built AI tool on Bilibili."
+      },
+      "outcome": {
+        "value": "4w+",
+        "caption": {
+          "zh": "抖音累计播放",
+          "en": "Douyin total plays"
+        }
+      },
+      "points": [
+        {
+          "zh": "从《无畏契约》转向《哈利波特》，单条均值提升 6 倍",
+          "en": "Pivot from Valorant to HPMA lifted the per-post average 6x"
+        },
+        {
+          "zh": "产出 2 条万播作品，单条最高 1.5w 播放",
+          "en": "2 posts broke 10k; top at 15k plays"
+        },
+        {
+          "zh": "单条最高 118 次分享",
+          "en": "Top single post shared 118 times"
+        },
+        {
+          "zh": "B 站：自制 AI 工具跑通二创内容线",
+          "en": "Bilibili: fan-work line powered by a self-built AI tool"
+        },
+        {
+          "zh": "两周产出 16 条二创视频",
+          "en": "16 fan-work videos in two weeks"
+        }
+      ],
+      "image": null,
+      "image2": null
     }
   ],
   "EXPERIENCE": [
@@ -2372,6 +2427,243 @@
       "gain": {
         "zh": "最大的收获是把\"达人运营\"从一个模糊的岗位词，变成了一套有标准、有节奏、有指标、能迭代的完整方法论——任何一次具体活动都能套进去。",
         "en": "The real takeaway is turning \"creator ops\" from a vague job title into a full method with standards, cadence, metrics and iteration — a template any specific campaign can drop into."
+      }
+    }
+  },
+  "ACCOUNT_CASE": {
+    "hero": {
+      "kicker": {
+        "zh": "案例研究 · 项目 06",
+        "en": "Case Study · 06"
+      },
+      "title": {
+        "zh": "两个账号，两套打法：抖音靠数据，B 站靠工具。",
+        "en": "Two accounts, two playbooks — Douyin runs on data, Bilibili runs on tooling."
+      },
+      "sub": {
+        "zh": "抖音做增长，B 站做工具落地。",
+        "en": "Douyin for growth, Bilibili for tooling."
+      },
+      "intro": {
+        "zh": "独立运营两个内容账号：一个靠数据找到爆款方向，一个用自制 AI 工具跑通二创内容线。同一套内容能力，两种验证方式。",
+        "en": "Two content accounts run solo — one found its breakout direction through data, the other ran a fan-work line on a self-built AI tool. One content skill, proven two ways."
+      },
+      "tags": [
+        {
+          "zh": "内容运营",
+          "en": "Content Ops"
+        },
+        {
+          "zh": "数据驱动",
+          "en": "Data-driven"
+        },
+        {
+          "zh": "工具落地",
+          "en": "Tooling"
+        }
+      ],
+      "role": {
+        "zh": "内容策划 · 制作 · 数据复盘",
+        "en": "Content · Production · Review"
+      },
+      "context": {
+        "zh": "个人项目 / 双平台内容账号",
+        "en": "Personal / Two-platform content accounts"
+      }
+    },
+    "stages": [
+      {
+        "no": "01",
+        "kicker": {
+          "zh": "抖音 · 数据结果",
+          "en": "Douyin · Results"
+        },
+        "title": {
+          "zh": "一个账号，两条方向，单条均值差了 6 倍。",
+          "en": "One account, two directions — a 6x gap in per-post average."
+        },
+        "body": {
+          "zh": "早期主做《无畏契约》，9 条作品最高播放仅 2477；转向《哈利波特：魔法觉醒》后，图文与视频各跑出一条万播作品。数据说明：决定爆款的不是体裁，而是选对了内容方向。",
+          "en": "Early on I focused on Valorant — 9 posts, top plays only 2,477. After switching to Harry Potter: Magic Awakened, both an image post and a video broke 10k. The data says the breakout came from picking the right topic, not the right format."
+        },
+        "stats": [
+          {
+            "v": "4w+",
+            "label": {
+              "zh": "累计播放",
+              "en": "Total plays"
+            }
+          },
+          {
+            "v": "1.5w",
+            "label": {
+              "zh": "单条最高播放",
+              "en": "Top plays / post"
+            }
+          },
+          {
+            "v": "118",
+            "label": {
+              "zh": "单条最高分享",
+              "en": "Top shares / post"
+            }
+          }
+        ]
+      },
+      {
+        "no": "02",
+        "kicker": {
+          "zh": "抖音 · 选题迭代",
+          "en": "Douyin · Iteration"
+        },
+        "title": {
+          "zh": "从无畏契约到哈利波特：用数据找到爆款区。",
+          "en": "From Valorant to HPMA — using data to find the breakout zone."
+        },
+        "body": {
+          "zh": "两个方向用同一套制作标准，结果差异显著：一个始终不温不火，一个连出万播。据此把内容收窄到《哈利波特》，并沉淀出「先看数据、再定方向」的选题方法。",
+          "en": "Both directions used the same production standard, yet results diverged sharply — one stayed lukewarm, the other kept breaking 10k. I narrowed the account to HPMA and codified a check-the-data-first approach to picking direction."
+        },
+        "features": [
+          {
+            "n": "01",
+            "t": {
+              "zh": "《无畏契约》",
+              "en": "Valorant"
+            },
+            "d": {
+              "zh": "9 条作品 · 单条均值约 1000 播放 · 最高 2477",
+              "en": "9 posts · ~1,000 avg plays · 2,477 top"
+            }
+          },
+          {
+            "n": "02",
+            "t": {
+              "zh": "《哈利波特：魔法觉醒》",
+              "en": "HPMA"
+            },
+            "d": {
+              "zh": "5 条作品 · 单条均值约 6200 播放 · 2 条破万",
+              "en": "5 posts · ~6,200 avg plays · 2 broke 10k"
+            }
+          },
+          {
+            "n": "03",
+            "t": {
+              "zh": "结论",
+              "en": "Takeaway"
+            },
+            "d": {
+              "zh": "选对内容方向，比换体裁更能决定爆款",
+              "en": "Choosing the right topic matters more than changing format"
+            }
+          }
+        ],
+        "summary": {
+          "zh": "这套「用数据定方向」的方法，后来直接复用到实习中的 KOC 内容策略里。",
+          "en": "This let-data-pick-the-direction method later fed straight into the KOC content strategy during my internship."
+        }
+      },
+      {
+        "no": "03",
+        "kicker": {
+          "zh": "B 站 · 工具落地",
+          "en": "Bilibili · Tooling"
+        },
+        "title": {
+          "zh": "B 站：用自制 AI 工具跑通一条二创内容线。",
+          "en": "Bilibili — a fan-work line powered by a self-built AI tool."
+        },
+        "body": {
+          "zh": "海外音乐二创要经过下载、转写、译制、对轴、压制，人工做一遍成本极高。我把整条流程交给自制的 AI 工具完成，两周产出 16 条二创视频，验证了工具在真实内容生产中的可用性。",
+          "en": "Overseas music fan-work means downloading, transcribing, translating, aligning and rendering — expensive to do by hand. I handed the whole pipeline to a self-built AI tool and shipped 16 videos in two weeks, proving it works in real production."
+        },
+        "features": [
+          {
+            "n": "01",
+            "t": {
+              "zh": "内容方向",
+              "en": "Content"
+            },
+            "d": {
+              "zh": "海外音乐二创 · 中英双语译制",
+              "en": "Overseas music fan-work with CN/EN subtitles"
+            }
+          },
+          {
+            "n": "02",
+            "t": {
+              "zh": "产能",
+              "en": "Output"
+            },
+            "d": {
+              "zh": "两周产出 16 条视频",
+              "en": "16 videos shipped in two weeks"
+            }
+          },
+          {
+            "n": "03",
+            "t": {
+              "zh": "质量信号",
+              "en": "Signal"
+            },
+            "d": {
+              "zh": "收藏 / 点赞 ≈ 66%，内容值得反复观看",
+              "en": "Saves / likes ≈ 66% — content worth revisiting"
+            }
+          }
+        ],
+        "link": {
+          "label": {
+            "zh": "本账号视频由自制 AI 工具完成 → 查看《AI 内容工具》项目",
+            "en": "Videos on this account were made with a self-built AI tool → see the AI Content Tool project"
+          },
+          "href": "#/project/cb-biliagent"
+        }
+      }
+    ],
+    "final": {
+      "kicker": {
+        "zh": "最后",
+        "en": "Final"
+      },
+      "title": {
+        "zh": "两个账号，一种能力：让内容跟着数据走。",
+        "en": "Two accounts, one capability — let content follow the data."
+      },
+      "body": {
+        "zh": "抖音验证了「用数据选方向」的判断力，B 站验证了「用工具提产能」的落地力。看起来是两个方向，其实是同一种内容运营能力的两种证明。",
+        "en": "Douyin proved the judgment to pick a direction with data; Bilibili proved the ability to scale output with a tool. Two directions on the surface — one content-ops capability proven twice."
+      },
+      "flow": [
+        {
+          "zh": "选题",
+          "en": "Ideate"
+        },
+        {
+          "zh": "制作",
+          "en": "Produce"
+        },
+        {
+          "zh": "发布",
+          "en": "Publish"
+        },
+        {
+          "zh": "看数据",
+          "en": "Review"
+        },
+        {
+          "zh": "调方向",
+          "en": "Adjust"
+        },
+        {
+          "zh": "放大",
+          "en": "Scale"
+        }
+      ],
+      "gain": {
+        "zh": "最大的收获不是「做了两个账号」，而是把内容做成了一条能自我校准的循环：选题—制作—发布—看数据—调方向—放大。",
+        "en": "The real takeaway is not I ran two accounts — it is turning content into a self-correcting loop: ideate, produce, publish, review, adjust, scale."
       }
     }
   }

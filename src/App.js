@@ -1,5 +1,5 @@
 import content from './content.json'
-const { CONTENT, PROJECTS, EXPERIENCE, ABOUT, CONTACT, FOOTER, CB_CASE, SENTIMENT_CASE, GAME_CASE, MC_CASE, STARRAIL_CASE, HERO } = content
+const { CONTENT, PROJECTS, EXPERIENCE, ABOUT, CONTACT, FOOTER, CB_CASE, SENTIMENT_CASE, GAME_CASE, MC_CASE, STARRAIL_CASE, ACCOUNT_CASE, HERO } = content
 
 const BASE = import.meta.env.BASE_URL
 
@@ -24,7 +24,9 @@ export function App(lang, route = '#/') {
             ? CbCase(MC_CASE, project, L)
             : project.slug === 'starrail-koc'
               ? CbCase(STARRAIL_CASE, project, L)
-              : CaseStudy(project, L)
+              : project.slug === 'personal-accounts'
+                ? CbCase(ACCOUNT_CASE, project, L)
+                : CaseStudy(project, L)
     : Home(L)
 
   return `
@@ -525,6 +527,9 @@ function renderStage(st, L) {
   else if (st.stats) visual = CbStatsV(st, L)
   if (st.image && !st.timeline && !st.pyramid && !st.cases && !st.features && !st.pains && !st.strategies && !st.example && !st.stats) {
     visual += FigureCB(st.image, st.imageCaption, L)
+  }
+  if (st.link) {
+    visual += `<a class="cb-link" href="${st.link.href}">${L(st.link.label)}</a>`
   }
   return `<section class="cb-sec" data-reveal>${stageHead(st, L)}${visual}</section>`
 }
