@@ -118,11 +118,11 @@ export function initOrbit() {
     if (!raf) raf = requestAnimationFrame(animate)
   })
 
-  // 响应式：窄屏换更小半径
+  // 响应式：半径随舞台宽度伸缩，并自我限幅避免卡牌溢出舞台
   const onResize = () => {
     const w = stage.clientWidth
-    const short = w < 640
-    stage.style.setProperty('--rx', String(short ? Math.max(150, w * 0.24) : 380))
+    const rx = Math.max(150, Math.min(w * 0.37, w / 2 - 75))
+    stage.style.setProperty('--rx', String(rx))
   }
   onResize()
   window.addEventListener('resize', onResize)
