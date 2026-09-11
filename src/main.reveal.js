@@ -106,6 +106,11 @@ export function initOrbit() {
       cards.forEach((c, j) => c.classList.toggle('is-active', j === i))
       const href = card.dataset.href
       if (href) {
+        // 给被点的牌一个独立的转场名，让它单独放大淡出（见 style.css 的 tarot-zoom）
+        if (document.startViewTransition) {
+          card.style.viewTransitionName = 'tarot-card'
+          setTimeout(() => { card.style.viewTransitionName = '' }, 1200)
+        }
         setTimeout(() => { window.location.hash = href }, 220)
       }
     })
