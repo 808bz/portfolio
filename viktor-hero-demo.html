@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viktor. — Creative Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ease-spring:cubic-bezier(0.16,1,0.3,1);--pink:#F598F2}
+html,body{background:#000;color:#fff;font-family:"Figtree",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;background:none;border:none;color:inherit;cursor:pointer}
+
+/* ---------- video background ---------- */
+.video-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.video-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1200ms ease-in-out}
+.video-bg video.active{opacity:1}
+.bg-overlay{position:fixed;inset:0;z-index:1;background:rgba(0,0,0,0.10);pointer-events:none}
+
+/* ---------- navbar ---------- */
+.nav{position:absolute;top:0;left:0;right:0;z-index:10}
+.nav-inner{max-width:1340px;margin-inline:auto;padding:36px 15px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-item{display:flex;flex-direction:column;gap:2px;font-weight:500;text-transform:uppercase}
+.nav-item .num{font-size:8px;line-height:12px;letter-spacing:-0.08px;opacity:0.6}
+.nav-item .lbl{font-size:12px;line-height:16px;letter-spacing:-0.12px}
+.nav-link-underline{position:relative}
+.nav-link-underline::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease-spring)}
+.nav-link-underline:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-right{display:flex;align-items:center;gap:28px}
+.nav-email{font-size:12px;line-height:16px;font-weight:500;letter-spacing:-0.12px;opacity:0.8}
+.nav-clock{font-size:12px;line-height:16px;font-weight:500;letter-spacing:-0.12px;font-variant-numeric:tabular-nums;opacity:0.8}
+.menu-btn{display:none;font-size:12px;letter-spacing:-0.12px;text-transform:uppercase}
+
+/* mobile menu */
+.mobile-menu{display:grid;grid-template-rows:0fr;transition:grid-template-rows 420ms var(--ease-spring)}
+.mobile-menu-inner{overflow:hidden}
+.mobile-menu.open{grid-template-rows:1fr}
+.mobile-links{display:flex;flex-direction:column;gap:14px;padding-top:20px}
+.mobile-links a{font-size:28px;line-height:32px;letter-spacing:-0.84px;font-weight:500}
+
+/* ---------- hero ------- */
+.hero{position:relative;z-index:2;max-width:1340px;margin-inline:auto;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:150px;padding:190px 15px 0}
+.hero-top{width:100%;display:flex;gap:28px;justify-content:space-between;align-items:flex-start;padding:0 15px}
+.video-switcher{flex:4;display:flex;flex-direction:column;gap:10px}
+.video-btn{display:flex;gap:6px;font-size:12px;line-height:16px;font-weight:500;letter-spacing:-0.12px;text-transform:uppercase;opacity:0.55;transition:opacity .3s ease}
+.video-btn:hover{opacity:0.75}
+.video-btn.active{opacity:1}
+.role-link{transition:transform .3s var(--ease-spring)}
+.role-link:hover{transform:translateX(4px)}
+.availability{flex:1;display:flex;align-items:center;gap:10px;padding-top:2px}
+.pulse-dot{width:7px;height:7px;border-radius:50%}
+.pulse-dot.pink{background:#F598F2;box-shadow:0 0 10px rgba(245,152,242,0.85)}
+.pulse-dot.white{background:#fff;box-shadow:0 0 10px rgba(255,255,255,0.85)}
+.availability .txt{font-size:12px;line-height:16px;font-weight:500;letter-spacing:-0.12px}
+.pulse-dot{animation:dotPulse 1.6s ease-in-out infinite}
+
+.hero-bottom{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:28px;padding:0 15px 60px}
+.hero-name{flex:2;font-size:200px;line-height:81%;letter-spacing:-6px;font-weight:500;text-transform:uppercase}
+.hero-name .period{color:var(--pink)}
+.hero-right{flex:1;padding-left:50px;display:flex;flex-direction:column;gap:26px}
+.hero-right p{font-size:16px;line-height:24px;letter-spacing:-0.16px;font-weight:500;opacity:0.9;max-width:300px}
+.hero-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-self:flex-start;padding:14px 28px;border:1px solid #fff;font-size:14px;font-weight:500;letter-spacing:-0.16px;text-transform:lowercase;transition:color .4s var(--ease-spring),border-color .4s var(--ease-spring)}
+.hero-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#F598F2;transform:translateY(101%);transition:transform .5s var(--ease-spring)}
+.hero-btn:hover{color:#000;border-color:#F598F2}
+.hero-btn:hover::before{transform:translateY(0)}
+
+/* reveal */
+.reveal-up{opacity:0}
+.reveal-right{opacity:0}
+.reveal-up.in{animation:revealUp .9s var(--ease-spring) forwards}
+.reveal-right.in{animation:revealRight .9s var(--ease-spring) forwards}
+.reveal-right.d1.in{animation-delay:0.08s}
+@keyframes revealUp{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:translateY(0)}}
+@keyframes revealRight{from{opacity:0;transform:translateX(100px)}to{opacity:1;transform:translateX(0)}}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.45;transform:scale(1.45)}}
+
+/* ---------- tablet ---------- */
+@media (min-width:810px) and (max-width:1199.98px){
+  .nav-inner{padding:30px 18px}
+  .nav-links{gap:16px}
+  .hero-name{font-size:129.6px;line-height:113.4px;letter-spacing:-7.7px}
+  .hero-bottom{gap:28px;padding-bottom:52px;padding-left:24px}
+  .hero{gap:100px}
+}
+/* ---------- mobile ---------- */
+@media (max-width:809.98px){
+  .nav-inner{padding:24px 18px}
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .hero{gap:72px;padding:140px 18px 0;justify-content:flex-end;align-items:flex-start}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:32px;padding:0 18px 44px}
+  .hero-name{font-size:clamp(68px,21vw,80px);line-height:96px;letter-spacing:-4.8px}
+  .hero-right{padding-left:0}
+  .hero-right p{max-width:420px}
+  .hero-top{flex-direction:column;gap:28px}
+}
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal-up,.reveal-right{opacity:1}
+  .video-bg video{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="video-bg" aria-hidden="true">
+  <video muted autoplay playsinline loop data-role="bg"></video>
+  <video muted autoplay playsinline loop data-role="bg"></video>
+  <video muted autoplay playsinline loop data-role="bg"></video>
+</div>
+<div class="bg-overlay" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-item nav-link-underline" href="#works"><span class="num">01</span><span class="lbl">Works</span></a>
+      <a class="nav-item nav-link-underline" href="#services"><span class="num">02</span><span class="lbl">Services</span></a>
+      <a class="nav-item nav-link-underline" href="#about"><span class="num">03</span><span class="lbl">About</span></a>
+      <a class="nav-item nav-link-underline" href="#contact"><span class="num">04</span><span class="lbl">Contact</span></a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-email" href="mailto:Davies@gmail.com">Davies@gmail.com</a>
+      <span class="nav-clock" id="clock" aria-live="polite">CUP 00:00:00</span>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-inner">
+      <nav class="mobile-links" aria-label="Mobile">
+        <a href="#works"><span class="num">01</span> / Works</a>
+        <a href="#services">02 / Services</a>
+        <a href="#about">03 / About</a>
+        <a href="#contact">04 / Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="hero">
+  <section class="hero-top">
+    <div class="video-switcher" role="tablist" aria-label="Select background">
+      <button class="video-btn role-link active" data-idx="0" role="tab" aria-selected="true"><span class="num">01</span> / WATER WAVE</button>
+      <button class="video-btn role-link" data-idx="1" role="tab" aria-selected="false"><span class="num">02</span> / GRIDWAVE</button>
+      <button class="video-btn role-link" data-idx="2" role="tab" aria-selected="false"><span class="num">03</span> / LIGHT TUNNEL</button>
+    </div>
+    <div class="availability">
+      <span class="pulse-dot white" id="dot"></span>
+      <span class="txt">Available for work</span>
+    </div>
+  </section>
+
+  <section class="hero-bottom">
+    <h1 class="hero-name reveal-up" id="name">Viktor<span class="period">.</span></h1>
+    <div class="hero-right">
+      <p class="reveal-right">I craft bold brands and modern websites with purpose, turning ideas into visuals that people remember.</p>
+      <a class="hero-btn reveal-right d1" href="#contact">start a project</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var VIDEOS=[
+    'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260629_030107_874273ea-684a-4e90-bb96-8fdfde48d53d.mp4',
+    'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260629_032424_3c9c2a9d-807b-4482-80e6-dd6d9dfd4545.mp4',
+    'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260627_094019_4214ea73-b963-46a4-8327-61489192de99.mp4'
+  ];
+  var vids=Array.prototype.slice.call(document.querySelectorAll('[data-role="bg"]'));
+  var active=0;
+
+  function setActive(i){
+    active=i;
+    vids.forEach(function(v,k){v.classList.toggle('active',k===i);if(k===i)v.play().catch(function(){});});
+    // dot color
+    var dot=document.getElementById('dot');
+    dot.className='pulse-dot '+(i===0?'pink':'white');
+    // period color
+    var name=document.getElementById('name').querySelector('.period');
+    name.style.color = i===0?'#F598F2':'#fff';
+    // switcher active
+    document.querySelectorAll('.video-btn').forEach(function(b,k){b.classList.toggle('active',k===i);b.setAttribute('aria-selected',k===i?'true':'false');});
+  }
+
+  function preload(i){
+    fetch(VIDEOS[i]).then(function(r){return r.blob()}).then(function(b){
+      vids[i].src=URL.createObjectURL(b);vids[i].load();
+      if(i===active)vids[i].play().catch(function(){});
+    }).catch(function(){vids[i].src=VIDEOS[i];});
+  }
+  for(var i=0;i<VIDEOS.length;i++)preload(i);
+
+  // start first immediately with original src as fallback
+  vids[0].src=VIDEOS[0];vids[0].load();vids[0].play().catch(function(){});vids[0].classList.add('active');
+
+  document.querySelectorAll('.video-btn').forEach(function(b){
+    b.addEventListener('click',function(){setActive(+b.dataset.idx);});
+  });
+
+  // clock
+  function tick(){
+    var now=new Date();
+    var hh=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+    document.getElementById('clock').textContent='CUP '+hh;
+  }
+  tick();setInterval(tick,1000);
+
+  // reveal via IntersectionObserver
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.35});
+  document.querySelectorAll('.reveal-up,.reveal-right').forEach(function(el){io.observe(el)});
+
+  // mobile menu
+  var btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
+  btn.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    btn.textContent=open?'Close':'Menu';
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+})();
+</script>
+</body>
+</html>
