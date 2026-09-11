@@ -216,7 +216,6 @@ function Work(L) {
 
 function WorkCard(p, L, i) {
   const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][i] || String(i + 1)
-  const o = p.outcome || {}
   return `
   <div class="work__card" data-slug="${p.slug}" data-index="${i}" data-href="#/project/${p.slug}">
     <div class="work__flipper">
@@ -246,16 +245,9 @@ function WorkCard(p, L, i) {
       </div>
       <div class="work__face work__face--front">
         <div class="work__card-front">
-          <div>
-            <span class="work__card-kicker">${L(p.category)}</span>
-            <span class="work__card-num">${p.no}</span>
-            <h3 class="work__card-title">${L(p.title)}</h3>
-          </div>
-          <div class="work__card-footer">
-            <span class="work__card-metric">${o.value || p.no}</span>
-            <p class="work__card-sub">${o.caption ? L(o.caption) : ''}</p>
-            <div class="work__card-roman">${roman}</div>
-          </div>
+          <span class="work__card-kicker">${L(p.category)}</span>
+          <h3 class="work__card-title">${L(p.title)}</h3>
+          <div class="work__card-roman">${roman}</div>
         </div>
       </div>
     </div>

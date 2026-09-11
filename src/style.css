@@ -633,11 +633,11 @@ html[lang="en"] .hero-tag--5 { font-size: clamp(1.2rem, 2vw, 1.55rem); }
 .work__card-back-svg circle.dot { fill: var(--text); }
 .work__card-back-svg .bar { stroke: var(--text); stroke-width: 0.8; }
 .work__card-back-svg .moon-crescent { fill: #9aa0ab; }
-/* 卡面：数字 + 标题 + 指标（参考案例） */
+/* 卡面：只留标签 + 大标题 + 罗马数字 */
 .work__card-front {
   width: 100%;
   height: 100%;
-  padding: 1.1rem;
+  padding: 1.15rem 1.1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -654,12 +654,8 @@ html[lang="en"] .hero-tag--5 { font-size: clamp(1.2rem, 2vw, 1.55rem); }
   color: #9aa0ab;
   text-transform: uppercase;
 }
-.work__card-num { font-family: var(--font-display); font-weight: 800; font-size: 2.25rem; line-height: 1; color: var(--text); margin-top: 0.4rem; }
-.work__card-title { font-weight: 800; font-size: 1.05rem; line-height: 1.25; color: var(--text); margin-top: 0.65rem; }
-.work__card-footer { border-top: 1px solid var(--border); padding-top: 0.6rem; }
-.work__card-metric { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; color: #c3c8d1; }
-.work__card-sub { font-size: var(--fs-6); color: var(--text-2); margin-top: 0.15rem; }
-.work__card-roman { text-align: center; font-family: serif; font-weight: 700; letter-spacing: 0.12em; color: var(--text); border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.6rem; font-size: 1rem; }
+.work__card-title { font-weight: 800; font-size: 1.5rem; line-height: 1.22; letter-spacing: -0.01em; color: var(--text); }
+.work__card-roman { text-align: center; font-family: serif; font-weight: 700; letter-spacing: 0.12em; color: var(--text); border-top: 1px solid var(--border); padding-top: 0.5rem; font-size: 1rem; }
 
 /* ---------- 塔罗牌盒（弹窗） ---------- */
 .deck-modal {
