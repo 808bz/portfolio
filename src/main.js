@@ -59,7 +59,8 @@ function render() {
     document.documentElement.classList.add('vt-instant')
     renderNow(true)
   })
-  // finished 在转场被跳过/中止时会 reject，这里吞掉，避免控制台噪声
+  // ready / finished 在转场被跳过或中止时会 reject，这里吞掉，避免控制台噪声
+  t.ready.catch(() => {})
   t.finished.catch(() => {}).finally(() => document.documentElement.classList.remove('vt-instant'))
 }
 

@@ -117,7 +117,12 @@ export function initOrbit() {
           )
           document.documentElement.style.setProperty('--card-zoom', String(Math.min(zoom, 10).toFixed(2)))
           card.style.viewTransitionName = 'tarot-card'
-          setTimeout(() => { card.style.viewTransitionName = '' }, 1400)
+          // 翻回背面：放大的牌面上只有纹样，不会出现被撑大的标题文字
+          card.classList.add('is-launching')
+          setTimeout(() => {
+            card.style.viewTransitionName = ''
+            card.classList.remove('is-launching')
+          }, 1400)
         }
         setTimeout(() => { window.location.hash = href }, 220)
       }

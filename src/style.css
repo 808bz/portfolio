@@ -579,6 +579,11 @@ html[lang="en"] .hero-tag--5 { font-size: clamp(1.2rem, 2vw, 1.55rem); }
 .work__card.is-active .work__flipper {
   transform: rotateY(180deg);
 }
+/* 放大转场期间翻回背面：放大的牌面上只留纹样，不出现被撑大的标题文字 */
+.work__card.is-launching .work__flipper {
+  transform: rotateY(0deg) !important;
+  transition: transform 180ms var(--ease-out) !important;
+}
 .work__face {
   position: absolute;
   inset: 0;
