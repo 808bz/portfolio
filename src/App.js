@@ -415,6 +415,7 @@ function CbCase(caseData, project, L) {
 
       ${CbHero(c.hero, L)}
       ${c.stages.map((st) => renderStage(st, L)).join('')}
+      ${c.limits ? CbLimits(c.limits, L) : ''}
       ${CbFinal(c.final, L)}
       ${c.tech ? CbTech(c.tech, L) : ''}
     </div>
@@ -650,6 +651,27 @@ function CbFinal(final, L) {
     ${FlowStrip(final.flow, L)}
     ${final.image ? FigureCB(final.image, final.imageCaption, L) : ''}
     <p class="cb-final__gain">${L(final.gain)}</p>
+  </section>
+  `
+}
+
+/* 局限与取舍：坦率交代这套东西的边界，不走“全是我做得好”的展示逻辑 */
+function CbLimits(limits, L) {
+  return `
+  <section class="cb-sec cb-limits" data-reveal>
+    <p class="eb">${L({ zh: '局限与取舍', en: 'Limits & trade-offs' })}</p>
+    <h2 class="cb-heading">${L(limits.title)}</h2>
+    <div class="cb-limits__grid">
+      ${(limits.items || [])
+        .map(
+          (it) => `
+      <div class="cb-limit">
+        <span class="cb-limit__k">${L(it.k)}</span>
+        <p class="cb-limit__v">${L(it.v)}</p>
+      </div>`
+        )
+        .join('')}
+    </div>
   </section>
   `
 }

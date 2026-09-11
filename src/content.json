@@ -970,6 +970,34 @@
     "tech": {
       "zh": "Python · Gradio · yt-dlp · ffmpeg · Demucs · faster-whisper · DeepSeek",
       "en": "Python · Gradio · yt-dlp · ffmpeg · Demucs · faster-whisper · DeepSeek"
+    },
+    "limits": {
+      "title": {
+        "zh": "它只擅长一件事。",
+        "en": "It is good at exactly one thing."
+      },
+      "items": [
+        {
+          "k": {
+            "zh": "局限",
+            "en": "Limit"
+          },
+          "v": {
+            "zh": "脱胎于个人的音乐二创需求，只覆盖这一类内容；换一类素材，流程与字幕校准逻辑都要重做。",
+            "en": "It grew out of my own music fan-work need, so it only covers that kind of content — a different material type would need the pipeline and subtitle calibration rebuilt."
+          }
+        },
+        {
+          "k": {
+            "zh": "取舍",
+            "en": "Trade-off"
+          },
+          "v": {
+            "zh": "没有追求一步到位的全自动，而是保留「自动化 + 手动兜底」——用可干预换取真实可用的稳定。",
+            "en": "I did not chase full automation in one step; I kept automation with a manual fallback — trading some elegance for something that actually holds up in use."
+          }
+        }
+      ]
     }
   },
   "SENTIMENT_CASE": {
@@ -1305,6 +1333,34 @@
     "tech": {
       "zh": "Python · Gradio · Bilibili API · LLM · SQL / Excel",
       "en": "Python · Gradio · Bilibili API · LLM · SQL / Excel"
+    },
+    "limits": {
+      "title": {
+        "zh": "它还没被真实业务检验过。",
+        "en": "It has not been tested in real business use."
+      },
+      "items": [
+        {
+          "k": {
+            "zh": "局限",
+            "en": "Limit"
+          },
+          "v": {
+            "zh": "个人项目。分析维度与判断阈值只按 B 站评论设计，未在真实业务场景中验证。",
+            "en": "A personal project. The analysis dimensions and thresholds were designed for Bilibili comments and never validated in a real business setting."
+          }
+        },
+        {
+          "k": {
+            "zh": "取舍",
+            "en": "Trade-off"
+          },
+          "v": {
+            "zh": "优先打通「一条链接 → 结构化洞察」的主链路，暂未做多平台覆盖与历史趋势追踪。",
+            "en": "I prioritized the main path from one link to structured insight, and left multi-platform coverage and historical trends out."
+          }
+        }
+      ]
     }
   },
   "GAME_CASE": {
@@ -1612,6 +1668,34 @@
         "zh": "最大的收获不是做了一场火爆的活动，而是学会了用数据诚实复盘：一次活动能不能复利，取决于它是否可复制、能否常态化；以及，能不能同时做到留住核心和触达路人。",
         "en": "The real win wasn't a viral event — it was learning to review honestly with data: whether an event compounds depends on whether it's replicable and can become routine, and whether you can both retain the core and reach the casuals."
       }
+    },
+    "limits": {
+      "title": {
+        "zh": "第一版没做成的那件事。",
+        "en": "The thing the first version did not achieve."
+      },
+      "items": [
+        {
+          "k": {
+            "zh": "局限",
+            "en": "Limit"
+          },
+          "v": {
+            "zh": "首场「团体积分对抗赛」留住了核心玩家，但没有达到破圈目标——这是数据复盘后必须承认的。",
+            "en": "The first team-points tournament held the core players but missed the breakout goal — something the data review forced me to admit."
+          }
+        },
+        {
+          "k": {
+            "zh": "取舍",
+            "en": "Trade-off"
+          },
+          "v": {
+            "zh": "放弃继续加码高门槛赛事，转向门槛更低的「小游戏日」——用单场爆发的想象，换每周可复利的常态。",
+            "en": "I stopped escalating the high-barrier tournament and pivoted to a lower-barrier mini-game day — trading the idea of one big hit for a weekly format that compounds."
+          }
+        }
+      ]
     }
   },
   "HERO": {
@@ -2043,6 +2127,34 @@
         "zh": "《我的世界》运营生态一图流",
         "en": "Minecraft ecosystem one-pager"
       }
+    },
+    "limits": {
+      "title": {
+        "zh": "这是拆解，不是实战。",
+        "en": "This is a teardown, not field work."
+      },
+      "items": [
+        {
+          "k": {
+            "zh": "局限",
+            "en": "Limit"
+          },
+          "v": {
+            "zh": "属于生态拆解研究，结论来自公开信息与观察，未在真实项目上验证。",
+            "en": "This is ecosystem research — the conclusions come from public information and observation, not from validation in a real project."
+          }
+        },
+        {
+          "k": {
+            "zh": "取舍",
+            "en": "Trade-off"
+          },
+          "v": {
+            "zh": "不追求覆盖生态全貌，只挑「玩家 / UGC / 版本 / 传播」四条最能解释长线运营的线来拆。",
+            "en": "Rather than cover the whole ecosystem, I picked the four lenses that best explain long-run operations: players, UGC, versions and reach."
+          }
+        }
+      ]
     }
   },
   "STARRAIL_CASE": {
@@ -2428,6 +2540,34 @@
         "zh": "最大的收获是把\"达人运营\"从一个模糊的岗位词，变成了一套有标准、有节奏、有指标、能迭代的完整方法论——任何一次具体活动都能套进去。",
         "en": "The real takeaway is turning \"creator ops\" from a vague job title into a full method with standards, cadence, metrics and iteration — a template any specific campaign can drop into."
       }
+    },
+    "limits": {
+      "title": {
+        "zh": "这是方案，不是结果。",
+        "en": "This is a plan, not an outcome."
+      },
+      "items": [
+        {
+          "k": {
+            "zh": "局限",
+            "en": "Limit"
+          },
+          "v": {
+            "zh": "属于方案模拟，未真实投放执行；效果评估部分给的是方法框架，不是实测结果。",
+            "en": "This is a simulated plan, never actually executed; the measurement section offers a framework, not measured results."
+          }
+        },
+        {
+          "k": {
+            "zh": "取舍",
+            "en": "Trade-off"
+          },
+          "v": {
+            "zh": "优先做成一条「能反复跑的闭环」，而不是堆几个单场亮点动作。",
+            "en": "I prioritized a loop that can run repeatedly over stacking a few one-off highlight moves."
+          }
+        }
+      ]
     }
   },
   "ACCOUNT_CASE": {
@@ -2665,6 +2805,34 @@
         "zh": "最大的收获不是「做了两个账号」，而是把内容做成了一条能自我校准的循环：选题—制作—发布—看数据—调方向—放大。",
         "en": "The real takeaway is not I ran two accounts — it is turning content into a self-correcting loop: ideate, produce, publish, review, adjust, scale."
       }
+    },
+    "limits": {
+      "title": {
+        "zh": "数据说了一半，另一半不好看。",
+        "en": "The data tells half the story — the other half is unflattering."
+      },
+      "items": [
+        {
+          "k": {
+            "zh": "局限",
+            "en": "Limit"
+          },
+          "v": {
+            "zh": "抖音虽有万播作品，但粉丝增长有限；B 站两周 16 条验证的是产能，增长数据同样偏弱。",
+            "en": "Douyin produced posts over 10k plays, but follower growth stayed small; on Bilibili the 16 posts in two weeks prove output, while growth numbers are equally weak."
+          }
+        },
+        {
+          "k": {
+            "zh": "取舍",
+            "en": "Trade-off"
+          },
+          "v": {
+            "zh": "没有为了涨粉去追热点，而是让数据筛出能持续做下去的内容方向。",
+            "en": "I did not chase trends for follower growth; I let the data narrow down a direction I could keep producing."
+          }
+        }
+      ]
     }
   }
 }

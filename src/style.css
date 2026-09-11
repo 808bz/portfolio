@@ -851,6 +851,17 @@ a.contact__value:hover { color: var(--accent); background-size: 100% 1px; }
 .cb-statement { margin-top: 2rem; font-size: var(--fs-4); font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; max-width: 30em; }
 .cb-tech { margin-top: clamp(3rem, 7vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .cb-tech__list { margin-top: 0.75rem; font-size: var(--fs-5); color: var(--text-2); }
+
+/* 局限与取舍：与成果段区分开的「边界说明」，底色略提亮以示不同 */
+.cb-limits { background: rgba(255, 255, 255, 0.018); }
+.cb-limits .cb-heading { max-width: 26em; }
+.cb-limits__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2.5rem; margin-top: 2rem; }
+.cb-limit { border-top: 1px solid var(--border); padding-top: 0.85rem; }
+.cb-limit__k { font-family: var(--font-mono); font-size: var(--fs-6); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+.cb-limit__v { margin-top: 0.6rem; font-size: var(--fs-4); line-height: 1.6; color: var(--text-2); }
+@media (max-width: 720px) {
+  .cb-limits__grid { grid-template-columns: 1fr; gap: 1.5rem; }
+}
 .cb-hero__intro { margin-top: 1.5rem; font-size: var(--fs-4); line-height: 1.6; color: var(--text-2); max-width: 40em; }
 .cb-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
 .cb-meta { display: grid; gap: 0.625rem 1.5rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); max-width: 40em; }
