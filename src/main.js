@@ -9,6 +9,8 @@ document.documentElement.classList.add('js')
 
 const appEl = document.querySelector('#app')
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 let lang = 'zh'
 try {
   const saved = localStorage.getItem('lang')
@@ -49,6 +51,28 @@ function bindDeck() {
 }
 
 function render() {
+  if (!document.startViewTransition || prefersReducedMotion) {
+    renderNow(false)
+    return
+  }
+  const t = document.startViewTransition(() => {
+    document.documentElement.classList.add('vt-instant')
+    renderNow(true)
+  })
+  t.finished.finally(() => document.documentElement.classList.remove('vt-instant'))
+}
+
+/* 转场期间把首屏内的元素直接置为可见：否则新页面快照时它们还是 opacity:0，
+   交叉淡入会淡成一片空白。配合 html.vt-instant 关掉过渡，做到瞬时可见。 */
+function revealInViewport() {
+  const vh = window.innerHeight
+  document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((el) => {
+    const r = el.getBoundingClientRect()
+    if (r.top < vh && r.bottom > 0) el.classList.add('is-visible')
+  })
+}
+
+function renderNow(instantReveal) {
   appEl.innerHTML = App(lang, route)
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
   if (cleanupOrbit) { cleanupOrbit(); cleanupOrbit = null }
@@ -75,6 +99,7 @@ function render() {
       if (el) el.scrollIntoView({ block: 'start' })
     })
   }
+  if (instantReveal) revealInViewport()
 }
 
 function scrollTopInstant() {

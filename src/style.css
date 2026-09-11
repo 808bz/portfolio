@@ -117,6 +117,17 @@ section { scroll-margin-top: 4.5rem; }
   .js [data-reveal], .js .reveal-img .figure__media { opacity: 1; transform: none; }
 }
 
+/* ---------- 路由转场（View Transitions API） ---------- */
+/* 转场期间关掉 reveal 过渡，让首屏元素瞬时到位，保证新页面快照不是一片空白 */
+html.vt-instant [data-reveal] { transition: none !important; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 440ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+::view-transition-old(root) { animation-name: vt-out; }
+::view-transition-new(root) { animation-name: vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: scale(0.994); } }
+@keyframes vt-in { from { opacity: 0; transform: scale(1.006); } }
+
 /* ---------- Navigation ---------- */
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 100;
