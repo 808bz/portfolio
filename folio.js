@@ -47,6 +47,14 @@ function galleryZ(key){
  if(!frames)return ''
  return '<div class="proofZ"><div>'+frames.map(([file,title],i)=>'<button data-frame="'+file+'" aria-pressed="'+(!i)+'">'+title+'</button>').join('')+'</div><a target="_blank" rel="noopener" href="'+frameURL(frames[0][0])+'"><img src="'+frameURL(frames[0][0])+'" alt="'+frames[0][1]+'"><small>打开原图 ↗</small></a></div>'
 }
+
+function repoLink(i){
+ const repo={0:'ad-video-workflow',4:'bilibili-comment-analyzer',5:'cb-bili-agent'}[i]
+ if(!repo)return ''
+ const film=i===5?'cb':i===4?'ba':''
+ const source='<a class="repoZ" target="_blank" rel="noopener" href="https://github.com/808bz/'+repo+'">GitHub 源码 ↗</a>'
+ return source+(film?'<video class="demoClip" controls playsinline preload="metadata" aria-label="'+(i===5?'双语字幕审校与导出':'示例评论离线分析')+'" src="./demo-z/'+film+'.mp4#t=0.1"></video>':'')
+}
 function toolEvidence(i,key){
  if(i===0)return '<video class="adFilm" preload="none" controls playsinline aria-label="酒店广告成片示例" src="./demo-z/sample.mp4"></video>'
  if(i===1)return '<a class="jump" href="./demo-z/images.html" target="_blank" rel="noopener">试用本地图片工具 ↗</a>'

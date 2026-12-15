@@ -55,7 +55,7 @@ if (process.argv.includes('--publish')) {
     'poster-z.png', 'film-z.png', 'arcade-z.png', 'dusk-z.png', 'prints-z.png', 'horizon-z.png',
     'handwriting/LICENSE', 'handwriting/files/allura-latin-400-normal.woff2',
     'demo-z/images.html', 'demo-z/style.css', 'demo-z/app.js', 'demo-z/encoder.js',
-    'demo-z/logo-data.js', 'demo-z/feizhu-logo.png', 'demo-z/sample.mp4'
+    'demo-z/logo-data.js', 'demo-z/feizhu-logo.png', 'demo-z/sample.mp4','demo-z/cb.mp4','demo-z/ba.mp4'
   ]
   new Function(html.split('<script>')[1].split('</script>')[0])
   for (const file of assets) {

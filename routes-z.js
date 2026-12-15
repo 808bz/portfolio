@@ -93,7 +93,7 @@ function showTools(){
  const ink=getComputedStyle(face).color
  const w=face.offsetWidth,h=face.offsetHeight
  const [icon,kind,name,impact,copy,path,end,next]=toolsAI[i]
- dlg.querySelector('video')?.pause();dlg.innerHTML='<div class=shade></div><div class=sheetAI><form method="dialog"><button aria-label="关闭">✕</button></form><small>0'+(i+1)+' / '+kind+'</small><h2 id="toolName">'+name+'</h2><b>'+impact+'</b><p>'+copy+'</p><div class="path">'+path+'</div><p>'+end+'</p>'+toolEvidence(i,next)+'<button id="moreTool">下一个应用 →</button>'
+ dlg.querySelector('video')?.pause();dlg.innerHTML='<div class=shade></div><div class=sheetAI><form method="dialog"><button aria-label="关闭">✕</button></form><small>0'+(i+1)+' / '+kind+'</small><h2 id="toolName">'+name+'</h2><b>'+impact+'</b><p>'+copy+'</p><div class="path">'+path+'</div><p>'+end+'</p>'+repoLink(i)+toolEvidence(i,next)+'<button id="moreTool">下一个应用 →</button>'
  $('moreTool').onclick=()=>openTool((i+1)%6);const cb=dlg.querySelector('[data-cb]');if(cb)cb.onclick=()=>openTool(5)
  if(fresh){picked=card;dlg.showModal()}
  const panel=dlg.querySelector('.sheetAI')
@@ -131,7 +131,7 @@ function showTools(){
  const suits=['♠','♥','♣','♦','♠','♥']
  const hint=document.createElement('div')
  hint.id='handHint'
- hand.after(hint);hint.insertAdjacentHTML("afterend",'<div class="featuredZ"><button data-show="4">评论洞察 · 看产品迭代 ↗</button><button data-show="5">CB-BiliAgent · 看审校流程 ↗</button></div>');hand.parentElement.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>openTool(+b.dataset.show))
+ hand.after(hint);hint.insertAdjacentHTML("afterend",'<div class="featuredZ"><button data-show="4">评论洞察 · 看产品迭代 ↗</button><button data-show="5">CB-BiliAgent · 看审校流程 ↗</button></div><p class="sideTool">浏览器扩展　<a href="https://github.com/808bz/inspobox" target="_blank" rel="noopener">InspoBox · 抖音边刷边存 ↗</a></p>');hand.parentElement.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>openTool(+b.dataset.show))
  const resetHint=()=>hint.textContent='选择一张牌，查看实际应用'
  resetHint()
  hand.innerHTML=toolsAI.map(([icon,kind,name,impact],i)=>'<button class="tool" aria-label="'+name+'" style="--tilt:'+((i-2.5)*18)+'deg"><div class="stock"><small>0'+(i+1)+'<br>'+suits[i]+'</small><b>'+labels[i]+'</b><i>'+icon+'</i><em>'+suits[i]+'</em></div></button>').join('')

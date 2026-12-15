@@ -291,3 +291,8 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:750px){.roleZ{display:none} .deltaZ{font-size:12px}#story .featuredZ button{font-size:13px}#readerZ article{padding:20px}#readerZ form button{font-size:13px}}
 @media print{#paperCV{font-size:10pt}#paperCV p{line-height:1.45}}
 body #page #story #focusTool .proofZ button[aria-pressed=true]{background:#91231c;color:#fff8e6} .proofZ img{height:auto;max-height:none}
+#story .sideTool{font-size:15px;text-align:center;margin:18px 0 0}
+.sideTool a,.repoZ{color:#8a241b;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.repoZ{display:inline-block;margin-bottom:14px}
+.demoClip{display:block;width:100%;aspect-ratio:1360/940;background:#141211;margin:0 0 18px}
+.reach{flex-wrap:wrap}
