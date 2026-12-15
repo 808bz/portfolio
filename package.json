@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node preview-z.cjs --publish",
     "preview": "vite preview",
-    "edit": "node editor/server.mjs"
+    "edit": "node editor/server.mjs",
+    "build:legacy": "vite build"
   },
   "devDependencies": {
     "vite": "^5.4.11"

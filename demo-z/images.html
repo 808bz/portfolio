@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>广告投放图片素材合规处理台 (免PS · 自动加飞猪Logo · 改尺寸 & 卡300KB)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-area">
+      <div class="brand-icon">🎯</div>
+      <div>
+        <h1>广告图片素材一键合规工作台</h1>
+        <div class="brand-sub">免 PS 批量改版位尺寸 · 自动加飞猪 Logo (可任意拖拽) · 严格 &lt; 300KB</div>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="pill-badge">720×1280 竖版</span>
+      <span class="pill-badge">1280×720 横版</span>
+      <span class="pill-badge">750×750 灯火</span>
+      <span class="pill-badge">800×800 广点通</span>
+      <span class="pill-badge">支持鼠标直接拖动飞猪 Logo 位置</span>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 左侧参数配置栏 -->
+    <aside class="sidebar">
+      <!-- 1. 导入原图 -->
+      <div class="card-block">
+        <div class="block-title">
+          <span>1. 导入原图（支持批量 / 粘贴）</span>
+          <button id="clearAllBtn" class="btn-ghost" type="button">清空</button>
+        </div>
+        <div id="dropzone" class="dropzone">
+          <div class="dropzone-icon">🖼️</div>
+          <div class="dropzone-main">点击选图 / 拖拽一批图片到这里</div>
+          <div class="dropzone-sub">也可在 Gemini 网页复制图片后直接按 <b>Ctrl + V</b> 粘贴</div>
+          <input id="fileInput" type="file" accept="image/*" multiple hidden />
+        </div>
+      </div>
+
+      <!-- 2. 目标投放尺寸 -->
+      <div class="card-block">
+        <div class="block-title">
+          <span>2. 勾选要导出的投放尺寸</span>
+          <button id="toggleAllPresetsBtn" class="btn-ghost" type="button">全选/反选</button>
+        </div>
+        <div id="presetList" class="preset-list"></div>
+        <div class="custom-size-row">
+          <input id="customW" class="input-sm" type="number" min="64" max="4096" placeholder="宽 px" />
+          <span>×</span>
+          <input id="customH" class="input-sm" type="number" min="64" max="4096" placeholder="高 px" />
+          <input id="customName" class="input-sm" type="text" placeholder="备注名" />
+          <button id="addCustomBtn" class="btn-ghost" type="button" style="flex-shrink:0;">+添加</button>
+        </div>
+      </div>
+
+      <!-- 3. 品牌 Logo 叠加（默认飞猪 · 左上角 · 支持任意拖拽） -->
+      <div class="card-block logo-block">
+        <div class="block-title">
+          <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;">
+            <input type="checkbox" id="logoEnableCheck" checked />
+            <span>3. 自动叠加飞猪 Logo</span>
+          </label>
+          <div style="display:flex;gap:4px;">
+            <button id="changeLogoBtn" class="btn-ghost" type="button" title="临时替换成其他品牌Logo">换Logo</button>
+            <button id="resetDefaultLogoBtn" class="btn-ghost" type="button" title="恢复内置飞猪Logo" style="display:none;">恢复飞猪</button>
+            <input id="logoFileInput" type="file" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <div id="logoControlsWrap" class="logo-controls-wrap">
+          <div class="logo-preview-bar">
+            <div class="logo-thumb-box">
+              <img id="currentLogoThumb" alt="飞猪Logo" />
+            </div>
+            <div class="block-hint" style="flex:1;">
+              默认贴在<b>左上角</b>；生成后你可直接在右侧<b>任意单张图上按住飞猪 Logo 自由拖动位置</b>！
+            </div>
+          </div>
+
+          <div class="anchor-grid" id="logoAnchorGrid">
+            <button type="button" class="anchor-btn active" data-anchor="top-left">↖ 左上(默认)</button>
+            <button type="button" class="anchor-btn" data-anchor="top-center">⬆ 顶部居中</button>
+            <button type="button" class="anchor-btn" data-anchor="top-right">↗ 右上角</button>
+            <button type="button" class="anchor-btn" data-anchor="bottom-left">↙ 左下角</button>
+            <button type="button" class="anchor-btn" data-anchor="bottom-center">⬇ 底部居中</button>
+            <button type="button" class="anchor-btn" data-anchor="bottom-right">↘ 右下角</button>
+          </div>
+
+          <div class="slider-row">
+            <span>Logo 大小 (<b id="logoScaleVal">13%</b>)</span>
+            <input type="range" id="logoScaleRange" min="5" max="32" step="0.5" value="13" />
+          </div>
+
+          <div class="slider-row">
+            <span>边缘留白 (<b id="logoMarginVal">3.5%</b>)</span>
+            <input type="range" id="logoMarginRange" min="0" max="12" step="0.5" value="3.5" />
+          </div>
+
+          <label class="sync-drag-label">
+            <input type="checkbox" id="syncLogoDragCheck" />
+            <span>拖动某一张的 Logo 时，同步挪动所有图片</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 4. 比例适配方式 -->
+      <div class="card-block">
+        <div class="block-title"><span>4. 跨比例画面适配模式</span></div>
+        <select id="fitModeSelect" class="select-full">
+          <option value="blur-pad">🌟 高斯模糊背景延展（推荐：保留完整图文不切边）</option>
+          <option value="cover-crop">✂️ 满屏铺满裁切（拖动背景调构图，拖动飞猪调Logo）</option>
+          <option value="color-pad">🎨 智能吸取四角底色填充（适合白底/纯色电商图）</option>
+          <option value="stretch">↔️ 直接拉伸铺满（仅适合无人物纯背景）</option>
+        </select>
+        <div id="padColorRow" class="form-row" style="display:none;">
+          <span>填充底色方式：</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <label style="font-size:12px;cursor:pointer;">
+              <input type="checkbox" id="autoEdgeColor" checked /> 自动吸取边缘色
+            </label>
+            <input type="color" id="manualBgColor" value="#ffffff" title="手动指定底色" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 导出自动重命名规则 -->
+      <div class="card-block">
+        <div class="block-title">
+          <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;">
+            <input type="checkbox" id="enableRenameCheck" checked />
+            <span>5. 导出自动序号重命名</span>
+          </label>
+        </div>
+        <div id="renameControlsWrap" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="form-row">
+            <span style="white-space:nowrap;">名称前缀：</span>
+            <input id="renamePrefixInput" class="input-sm" type="text" value="图片素材" placeholder="如：图片素材" />
+          </div>
+          <div class="form-row">
+            <span style="white-space:nowrap;">起始序号：</span>
+            <input id="renameStartInput" class="input-sm" type="text" value="01" placeholder="如 01 或 1" style="width:110px;font-weight:700;" />
+          </div>
+          <div id="renamePreviewBox" class="rename-preview-box">
+            1:1 → <b>图片素材01.jpg</b><br/>
+            9:16 → <b>图片素材01 9 16.jpg</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 格式与体积红线 -->
+      <div class="card-block">
+        <div class="block-title"><span>6. 输出格式与内存红线</span></div>
+        <div class="form-row">
+          <span>输出文件格式：</span>
+          <select id="formatSelect" class="select-full" style="width:195px;">
+            <option value="jpg">JPG（推荐：画质最高且极易 &lt;300KB）</option>
+            <option value="png">PNG（自动 PNG-8 智能减色卡 300KB）</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <span>严格体积上限 (KB)：</span>
+          <input id="maxKbInput" class="input-sm" type="number" value="300" min="30" max="5120" style="width:100px;text-align:right;font-weight:700;" />
+        </div>
+        <div class="block-hint">
+          Logo 合成后会统一经过体积压缩检验，确保带飞猪 Logo 的最终成片依然严格 <b>&lt; 300KB</b>。
+        </div>
+      </div>
+
+      <button id="processBtn" class="btn btn-primary" type="button" style="padding:12px;font-size:14px;">
+        ⚡ 重新生成全部预览
+      </button>
+    </aside>
+
+    <!-- 右侧预览与导出区 -->
+    <main class="main-stage">
+      <div class="toolbar-bar">
+        <div>
+          <div id="statsText" class="stats-text">尚未导入图片 — 请在左侧选图、拖入图片或按 Ctrl+V 粘贴</div>
+          <div id="statsSub" class="stats-sub">导入后自动加上左上角飞猪 Logo 并按所选尺寸压到 300KB 以内（每张图的飞猪 Logo 均可直接用鼠标拖动改位置）</div>
+        </div>
+        <div class="toolbar-actions">
+          <button id="exportFolderBtn" class="btn btn-ghost" type="button" disabled title="直接写入本地文件夹">
+            📁 导出到文件夹
+          </button>
+          <button id="downloadZipBtn" class="btn btn-success" type="button" disabled>
+            📦 一键打包下载全部 (.zip)
+          </button>
+        </div>
+      </div>
+
+      <div id="sourceStrip" class="source-strip" style="display:none;"></div>
+
+      <div id="resultsGrid" class="results-grid">
+        <div class="empty-box">
+          <div style="font-size:36px;margin-bottom:8px;">🐷✨</div>
+          <div>把 Gemini 生成完的原图拖进来（或在网页复制图片后按 <b>Ctrl + V</b>）</div>
+          <div>自动贴好<b>左上角飞猪 Logo</b>（可在任意预览图上鼠标自由拖动挪位置），并一次性输出 <b>720×1280、1280×720、750×750（灯火）、800×800（广点通）</b> 且严格 <b>&lt; 300KB</b> 的合规成品图！</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="logo-data.js"></script>
+  <script src="encoder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

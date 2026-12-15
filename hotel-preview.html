@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>赵天翔 · 飞猪酒店投放分析看板</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#181818;font:16px Arial,"Microsoft Yahei",sans-serif}header,main,footer,article{width:min(90%,1400px);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0;border-bottom:1px solid #ccc;font-size:13px;letter-spacing:1px}strong{font:italic 1000 30px Arial;letter-spacing:-2px}em{color:#e52b20}main{display:grid;grid-template-columns:38% 62%;align-items:center;min-height:73vh;padding:65px 0;gap:0}h1{font-size:clamp(60px,7.4vw,120px);letter-spacing:-.07em;line-height:1;margin:22px 0;transform:skew(-10deg);text-shadow:3px 4px #f6f5f1,6px 7px #ec3224}small{font: bold 12px monospace;letter-spacing:1px}p{line-height:1.8;color:#555}a{color:inherit;text-decoration:none} .cta{display:inline-block;background:#181818;color:white;padding:15px 26px;margin-top:22px;border-radius:40px}.cta:hover{background:#db281e}section{background:white;border-radius:26px;padding:clamp(18px,3vw,48px);box-shadow:0 35px 60px -26px #40281242,0 2px 4px #0001;min-width:0}h2{font-size:clamp(19px,1.8vw,32px);margin:0}span,label{font-size:13px;color:#666}select{padding:9px;border:1px solid #ddd;border-radius:10px;background:white;max-width:100%}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0;gap:6px}.metrics b{display:block;font-size:clamp(16px,2.3vw,40px);margin-top:8px;letter-spacing:-.04em}.chart{height:200px;display:flex;background:repeating-linear-gradient(to top,#eee 0 1px,transparent 1px 25%);margin:24px 0 42px}.pair{flex:1;display:flex;align-items:end;justify-content:center;gap:4%;position:relative}.pair i{width:22%;max-width:35px;background:#222;border-radius:5px 5px 0 0;animation:rise .45s both;transform-origin:bottom}.pair i+i{background:#eb3024}.pair span{position:absolute;bottom:-24px}.pair:is(:hover,:focus):after{content:attr(data-tip);position:absolute;top:0;background:#181818;color:white;padding:8px;font-size:12px;white-space:pre;border-radius:6px;z-index:1}@keyframes rise{from{transform:scaleY(0)}}footer{border-top:1px solid #bbb;padding:26px 0}footer b{font-size:clamp(18px,2.3vw,38px)}article{padding:80px 0;max-width:740px}article h2{margin:20px 0}details{margin:14px 0;color:#555;font-size:14px}summary{cursor:pointer}input{padding:9px;width:100%;margin:10px 0}#list{max-height:155px;overflow:auto}button{cursor:pointer;background:#f5f5f5;border:none;padding:10px;margin:3px;border-radius:6px}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:38px;padding:38px 0}.cta{margin-top:0}.row,footer{flex-wrap:wrap}.chart{height:145px}.metrics span{font-size:11px}.metrics b{font-size:4vw}header{font-size:11px}.pair span{font-size:11px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<header><strong>ZTX<em>.</em></strong>AI 产品 × 增长策略<a href="#case">项目详情 ↘</a></header>
+<main><div><small><em>01 /</em> SELECTED WORK</small><h1>赵天翔</h1><small>ZHAO TIANXIANG</small><p>我做广告投放，也为自己和同事<br>设计每天都用得上的工具。</p><a class="cta" href="#case">查看项目 ↘</a></div>
+<section><div class="row"><h2>飞猪酒店投放分析看板</h2><span>模拟数据</span></div>
+<details id="picker"><summary id="pick">全部推广位 · 50</summary><input id="query" placeholder="搜索推广位编号" aria-label="搜索推广位编号"><div id="list"></div></details>
+<div class="metrics" id="stats" aria-live="polite"></div>
+<div class="row"><span id="period"></span><span>■ 消耗　<em>■ 回收佣金</em>　元</span></div><div class="chart" id="chart"></div>
+<div class="row"><span id="hint">选择推广位查看近三天</span><button id="toggle"></button></div></section></main>
+<footer><b>每日复盘时间　<s>60+ 分钟</s> → <em>5 分钟</em></b><small>01 / HOTEL ADS</small></footer>
+<article id="case"><small><em>01</em> / 项目详情</small><h2>从 50 个推广位，找到今天要看的那一个</h2><p>在灯火平台做飞猪酒店投放时，我每天都要核对花了多少钱、收回多少佣金。我把分散的推广位汇总到同一块看板，先看整体回收率，再按消耗或回收金额排序，找到需要重点关注的推广位。</p><p>选中一个推广位后，我会并排对比近三天的消耗和佣金。停投后，我也会继续跟踪尾单带来的佣金变化，重新评估这个推广位是否值得恢复投放。</p><a href="#">↑ 返回看板</a></article>
+<script>
+const $=s=>document.getElementById(s),data=Array.from({length:50},(_,i)=>Array.from({length:7},(_,d)=>{let cost=30+(i*31+d*43)%115;return [cost,Math.round(cost*(25+(i*17+d*19)%75)/100)]}))
+let active=0
+function render(n){
+active=n
+const days=n?data[n-1].slice(-3):data[0].map((_,d)=>data.reduce((a,r)=>[a[0]+r[d][0],a[1]+r[d][1]],[0,0]))
+const max=Math.max(...days.flat()),sum=k=>days.reduce((a,r)=>a+r[k],0).toLocaleString('en-US'),last=days.at(-1)
+$('pick').textContent=n?'推广位 '+String(n).padStart(2,'0'):'全部推广位 · 50'
+$('picker').open=false
+$('stats').innerHTML=['总消耗','回收佣金','今日回收率'].map((t,i)=>'<div><span>'+t+'</span><b>'+['¥'+sum(0),'¥'+sum(1),(100*last[1]/last[0]).toFixed(1)+'%'][i]+'</b></div>').join('')
+$('period').textContent=n?'近 3 天':'近 7 天'
+$('chart').innerHTML=days.map(([a,b],i)=>{let date=['今天','昨天','前天','3天前','4天前','5天前','6天前'][days.length-i-1],tip='消耗 '+a+'&#10;佣金 '+b;return '<div class="pair" tabindex="0" aria-label="'+date+tip+'" data-tip="'+tip+'"><i style="height:'+90*a/max+'%"></i><i style="height:'+90*b/max+'%"></i><span>'+date+'</span></div>'}).join('')
+$('hint').textContent=n?'单个推广位 · 每日对比':'50 个推广位 · 每日汇总'
+$('toggle').textContent=n?'返回全部 ↖':'查看推广位 08 ↗'
+}
+function options(){ $('list').innerHTML=Array.from({length:51},(_,i)=>i).filter(i=>!i||String(i).padStart(2,'0').includes($('query').value.trim())).map(i=>'<button onclick="render('+i+')">'+(i?'推广位 '+String(i).padStart(2,'0'):'全部')+'</button>').join('')}
+$('query').oninput=options;$('toggle').onclick=()=>render(active?0:8);options();render(0)
+</script></html>
