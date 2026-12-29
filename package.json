@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node preview-z.cjs --publish",
+    "postbuild": "node studio/build.cjs --homepage",
     "preview": "vite preview",
     "edit": "node editor/server.mjs",
     "build:legacy": "vite build"

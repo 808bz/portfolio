@@ -42,7 +42,7 @@ $('cases').innerHTML=key==='one'?growthCase:key==='three'?creatorCase:''
 $('page').classList.toggle('creator',key==='three')
 if(p){
 $('title').textContent=p[0];$('board').hidden=key!=='one';$('story').hidden=key==='one'
-$('note').innerHTML=key==='one'?'<div class="tag">单均成本 · 第六周较首周</div><strong class="metric">'+p[2]+'</strong><p>'+p[3]+'</p><table class="deltaZ"><caption>实际投放记录 · 金额单位为元</caption><thead><tr><th>指标</th><th>首周<br>11.04–10</th><th>第六周<br>12.08–13</th></tr></thead><tbody><tr><th>消耗</th><td>2,816.31</td><td>1,724.93</td></tr><tr><th>支付订单</th><td>26</td><td>65</td></tr><tr><th>单均成本</th><td>108.32</td><td>26.54</td></tr><tr><th>预估履约佣金回收率</th><td>11.1%</td><td>69.9%</td></tr></tbody></table><div class="costPeriod">首周 7 天，第六周 6 天，未计入 12 月 14 日未结算数据。佣金尚未覆盖广告消耗。</div><div class="adTotals"><div><b>53 个</b>累计搭建推广位</div><div><b>35 条</b>累计交付广告视频</div></div>':'<div class="tag">'+p[1]+'</div><strong class="metric">'+p[2]+'</strong><p>'+p[3]+'</p><p>'+p[4]+'</p>'
+$('note').innerHTML=key==='one'?'<div class="sourceZ realZ"><b>实际数据</b>飞猪酒店投放记录</div><div class="tag">单均成本 · 第六周较首周</div><strong class="metric">'+p[2]+'</strong><p>'+p[3]+'</p><table class="deltaZ"><caption>实际投放记录 · 金额单位为元</caption><thead><tr><th>指标</th><th>首周<br>11.04–10</th><th>第六周<br>12.08–13</th></tr></thead><tbody><tr><th>消耗</th><td>2,816.31</td><td>1,724.93</td></tr><tr><th>支付订单</th><td>26</td><td>65</td></tr><tr><th>单均成本</th><td>108.32</td><td>26.54</td></tr><tr><th>预估履约佣金回收率</th><td>11.1%</td><td>69.9%</td></tr></tbody></table><div class="costPeriod">首周 7 天，第六周 6 天，未计入 12 月 14 日未结算数据。佣金尚未覆盖广告消耗。</div><div class="adTotals"><div><b>53 个</b>累计搭建推广位</div><div><b>35 条</b>累计交付广告视频</div></div>':'<div class="tag">'+p[1]+'</div><strong class="metric">'+p[2]+'</strong><p>'+p[3]+'</p><p>'+p[4]+'</p>'
 page.classList.toggle('ai',key==='two');if(key==='two'){showTools()}else if(key==='three'){
  $('story').innerHTML='<ol class="flow">'+p[5].map(([label,title,copy],i)=>'<li><div class="step">0'+(i+1)+'</div><div><small>'+label+'</small><h2>'+title+'</h2><p>'+copy+'</p></div></li>').join('')+'</ol>'
 }else if(p[5])stage(0)
@@ -64,9 +64,9 @@ function preview(i){
  links.forEach((a,j)=>a.classList.toggle('current',i===j))
  art.parentElement.href=$('name').querySelector('a').href=link.hash
  art.alt='打开'+pages[link.hash.slice(1)][0].slice(5)
- if(art.src===pictures[i].src)return
+ art.getAnimations().forEach(a=>a.cancel())
  art.src=pictures[i].src
- if(!motion.matches)art.animate([{opacity:.45,transform:'translateY(12px) rotate(-3deg) scale(.96)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'})
+ if(!motion.matches)art.animate([{opacity:.22,transform:'translate(28px,14px) rotate(-4deg) scale(.94)'},{opacity:1,transform:'translate(-3px,-2px) rotate(.6deg) scale(1.012)',offset:.72},{opacity:1,transform:'none'}],{duration:410,easing:'cubic-bezier(.19,.72,.32,1)'})
 }
 links.forEach((a,i)=>{
  a.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')preview(i)})
@@ -84,9 +84,10 @@ const toolsAI=[
 function showTools(){
  $('story').innerHTML='<div class="row"><b>六个应用 · 两个重点案例</b><button id="again">↻ 重新发牌</button></div><div id="hand"></div><dialog id="focusTool" aria-labelledby="toolName"></dialog>'
  const hand=$('hand'),dlg=$('focusTool')
- let picked
- dlg.onclose=()=>{dlg.querySelector('video')?.pause();picked?.classList.remove('inflight');picked=null;dlg.replaceChildren()}
+ let picked,returnFlight,closing=false
+ dlg.onclose=()=>{closing=false;returnFlight=null;dlg.querySelector('video')?.pause();picked?.classList.remove('inflight');picked=null;dlg.replaceChildren()}
  function openTool(i){
+ if(closing)return
  const fresh=!dlg.open
  const card=cards[i],face=card.querySelector('.stock')
  const box=face.getBoundingClientRect(),angle=(i-2.5)*18
@@ -111,23 +112,44 @@ function showTools(){
  card.classList.add('inflight')
  const landscape='translate('+dx+'px,'+dy+'px) rotate(90deg)'
  const fit=landscape+' scale('+(target.height/w)+','+(target.width/h)+')'
- const move=fly.animate([
+ const pathFrames=[
  {transform:'rotate('+angle+'deg)',easing:ease},
  {transform:'translate('+dx*.18+'px,'+(dy*.22-42)+'px) rotate('+(angle+12)+'deg) scale(1.06)',offset:.2,easing:'cubic-bezier(.44,0,.18,1)'},
  {transform:landscape+' scale(1.15)',offset:.61,easing:ease},
  {transform:fit,offset:1}
- ],{duration:770,fill:'forwards'})
- fly.firstChild.animate([{opacity:1},{opacity:0}],{delay:525,duration:205,fill:'forwards'})
- move.onfinish=()=>fly.remove()
- dlg.querySelector('.shade').animate([{opacity:0},{opacity:1}],{duration:460,fill:'both'})
- panel.animate([{opacity:0,transform:'scale('+h*1.15/target.width+','+w*1.15/target.height+')'},{opacity:1,offset:.35},{opacity:1,transform:'scale(1)'}],{delay:470,duration:320,easing:ease,fill:'backwards'})
+ ]
+ const move=fly.animate(pathFrames,{duration:450,fill:'forwards'})
+ returnFlight=()=>{
+  const sheet=dlg.querySelector('.sheetAI')
+  const back=fly.cloneNode(true)
+  dlg.querySelector('.flight')?.remove()
+  dlg.append(back)
+  sheet.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'})
+  dlg.querySelector('.shade').animate([{opacity:1},{opacity:0}],{duration:325,fill:'forwards'})
+  back.animate([{opacity:0},{opacity:1}],{duration:95})
+  const reverse=back.animate(pathFrames,{duration:340,direction:'reverse',fill:'both'})
+  reverse.onfinish=()=>{if(dlg.open)dlg.close()}
  }
- Array.from(panel.children).forEach((el,j)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,delay:(fresh?700:0)+j*70,easing:'ease-out',fill:'backwards'}))
+ fly.firstChild.animate([{opacity:1},{opacity:0}],{delay:290,duration:135,fill:'forwards'})
+ move.onfinish=()=>fly.remove()
+ dlg.querySelector('.shade').animate([{opacity:0},{opacity:1}],{duration:270,fill:'both'})
+ panel.animate([{opacity:0,transform:'scale('+h*1.15/target.width+','+w*1.15/target.height+')'},{opacity:1,offset:.35},{opacity:1,transform:'scale(1)'}],{delay:250,duration:220,easing:ease,fill:'backwards'})
+ }
+ Array.from(panel.children).forEach((el,j)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:220,delay:(fresh?365:0)+j*22,easing:'ease-out',fill:'backwards'}))
  }
  dlg.querySelector('button').focus({preventScroll:true})
  }
- dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
- const labels=['广告视频自动剪辑','素材生成与适配','投放分析看板','双语视频译制','B 站评论洞察','CB-BiliAgent']
+ function closeTool(e){
+  e.preventDefault()
+  if(closing)return
+  if(motion.matches||!returnFlight||dlg.querySelector('.flight'))return dlg.close()
+  closing=true
+  dlg.querySelector('video')?.pause()
+  returnFlight()
+ }
+ dlg.onsubmit=dlg.oncancel=closeTool
+ dlg.onclick=e=>{if(e.target===dlg)closeTool(e)}
+ const labels=toolsAI.map(t=>t[2])
  const suits=['♠','♥','♣','♦','♠','♥']
  const hint=document.createElement('div')
  hint.id='handHint'
@@ -136,11 +158,23 @@ function showTools(){
  resetHint()
  hand.innerHTML=toolsAI.map(([icon,kind,name,impact],i)=>'<button class="tool" aria-label="'+name+'" style="--tilt:'+((i-2.5)*18)+'deg"><div class="stock"><small>0'+(i+1)+'<br>'+suits[i]+'</small><b>'+labels[i]+'</b><i>'+icon+'</i><em>'+suits[i]+'</em></div></button>').join('')
  const cards=Array.from(hand.children)
+ const index=document.createElement('div')
+ index.className='handIndex'
+ index.innerHTML=labels.map((label,i)=>'<button><b>0'+(i+1)+'</b>'+label+'</button>').join('')
+ hand.after(index)
  cards.forEach((el,i)=>{
  el.onclick=()=>openTool(i)
- const info=()=>hint.textContent=toolsAI[i][2]+'  ·  '+toolsAI[i][3]
- el.onpointerenter=el.onfocus=info
- el.onpointerleave=el.onblur=resetHint
+ const shortcut=index.children[i]
+ shortcut.onclick=()=>openTool(i)
+ for(const item of [el,shortcut]){
+  item.onpointerenter=item.onfocus=()=>{
+   hint.textContent=toolsAI[i][2]+'  ·  '+toolsAI[i][3]
+   shortcut.classList.add('marked');el.classList.add('marked')
+  }
+  item.onpointerleave=item.onblur=()=>{
+   shortcut.classList.remove('marked');el.classList.remove('marked');resetHint()
+  }
+ }
  })
  function fan(replay=false){
  resetHint()
@@ -155,7 +189,7 @@ function showTools(){
  const frames=[{...start,offset:0,easing:'cubic-bezier(.2,.75,.28,1)'},{...pose(end+(end-stack)*.025),offset:.82},{...pose(end),offset:1}]
  if(replay)frames.unshift({...pose(end),offset:0,easing:'ease-in-out'})
  if(replay)frames[1].offset=.32
- return el.animate(frames,{duration:(replay?650:445)+i*28,delay:replay?0:180,fill:'backwards'})
+ return el.animate(frames,{duration:(replay?500:350)+i*20,delay:replay?0:70,fill:'backwards'})
  })
  Promise.all(animations.map(a=>a.finished)).then(()=>hand.classList.remove('dealing')).catch(()=>{})
  }

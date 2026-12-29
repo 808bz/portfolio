@@ -1,7 +1,7 @@
 const names=['玩家与世界','创作者与版本','投放与回收']
 const studies=[
- ['minecraft-ecosystem','一款游戏，为什么能玩很多年？','从《我的世界》的玩家分层、模组和社区创作入手，研究玩家如何参与内容生产。'],
- ['starrail-koc','新版本上线，找谁来讲？','以《星穹铁道》为例，模拟一次从达人筛选到上线复盘的内容投放方案。'],
+ ['minecraft-ecosystem','玩家为什么愿意一直玩下去？','在《我的世界》里，有人花几个月建一座城，有人反复挑战速通纪录。我想弄清楚，版本更新和玩家自己做的内容，分别给了他们哪些回来的理由。'],
+ ['starrail-koc','新角色上线，先找谁来讲？','以《崩坏：星穹铁道》为例，假设要为一个新角色安排三轮内容。我会根据玩家从期待角色到实际配队的过程，调整创作者和预算。'],
  ['day-three','三天能判断一个推广位的去留吗？','我按投放天数追踪同一批推广位的佣金变化，检查早期回收能否预测后续表现，也看看样本里漏掉了谁。']
 ]
 function mountNotes(){
@@ -13,23 +13,41 @@ function mountNotes(){
  <path fill="url(#hatch)" d="M105 9L79 58l38-25-5 16 17-28-9 1zM202 39l-18 25 32-13zM67 41L40 67l16-3z"/>
  <path id="fir" d="M31 83V29m0 0-9 24 6-3-12 19 8-3-14 13 21-4 17 3-12-14 9 3-11-18 6 3z" fill="#473421"/>
  <use href="#fir" transform="translate(26 25) scale(.7)"/><use href="#fir" transform="translate(265 -12) scale(1.2)"/><use href="#fir" transform="translate(252 16) scale(.8)"/>
- </svg>`+names.map((n,i)=>'<button data-note="'+i+'">0'+(i+1)+'　　 '+n+'</button>').join('')+'</div><div class="noteLeaf" aria-live="polite"></div>'
+ </svg>`+names.map((n,i)=>'<button data-note="'+i+'">0'+(i+1)+'<span>'+n+'</span></button>').join('')+'</div><div class="noteLeaf" aria-live="polite"></div>'
  const leaf=book.lastElementChild
  let current=0
  function read(i){
   const [slug,q,a]=studies[i]
-  if(i!==current&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const flap=leaf.cloneNode(true)
-   flap.removeAttribute('aria-live');flap.inert=true;flap.classList.add('flap')
-   leaf.after(flap)
-   const forward=i>current
-   if(!forward)flap.innerHTML=''
-   const anim=flap.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-179deg)'}],{duration:620,easing:'ease-in-out',direction:forward?'normal':'reverse'})
-   anim.onfinish=()=>flap.remove()
-  }
+  book.querySelector('.flap')?.remove()
+  leaf.querySelector('.previousLeaf')?.remove()
+  const turn=i!==current&&!motion.matches
+  const forward=i>current
+  const flap=turn&&leaf.cloneNode(true)
   current=i
   book.querySelectorAll('[data-note]').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
-  leaf.innerHTML=`<small>✦　研究手记　 /　0${i+1}</small><h3>${q}</h3><p>${a}</p><a href="#lab" data-read="${slug}">翻阅研究记录 ↗</a><div><button data-step="-1" ${i===0?'disabled':''}>← 上一页</button>　${i+1} / 3　<button data-step="1" ${i===2?'disabled':''}>下一页 →</button></div>`
+  leaf.innerHTML=`<small>✦　研究手记　 /　0${i+1}　·　${['个人假设','模拟选人','历史样本'][i]}</small><h3>${q}</h3><p>${a}</p><a href="#lab" data-read="${slug}">${['看社区截图与分析','看模拟选人与排期','翻阅研究记录'][i]} ↗</a><div><button data-step="-1" ${i===0?'disabled':''}>← 上一页</button>　${i+1} / 3　<button data-step="1" ${i===2?'disabled':''}>下一页 →</button></div>`
+  if(turn){
+   if(!forward){
+    const old=flap.innerHTML
+    flap.innerHTML=leaf.innerHTML
+    // A returning page covers the old text as it settles.
+    const under=document.createElement('div')
+    under.className='previousLeaf'
+    under.innerHTML=old
+    under.inert=true
+    leaf.append(under)
+    setTimeout(()=>under.remove(),290)
+   }
+   flap.removeAttribute('aria-live');flap.inert=true;flap.classList.add('flap')
+   leaf.after(flap)
+   const anim=flap.animate([
+    {transform:'rotateY(0deg)',filter:'brightness(1)',boxShadow:'0 0 0 #25120000'},
+    {transform:'rotateY(-86deg)',filter:'brightness(.72)',boxShadow:'-24px 10px 34px #25120055',offset:.5},
+    {transform:'rotateY(-179deg)',filter:'brightness(.95)',boxShadow:'0 0 0 #25120000'}
+   ],{duration:560,easing:'cubic-bezier(.38,.06,.2,1)',direction:forward?'normal':'reverse'})
+   anim.onfinish=()=>flap.remove()
+   if(forward)leaf.querySelectorAll('p,h3,small,a').forEach((node,j)=>node.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{delay:155+j*32,duration:245,fill:'backwards'}))
+  }
  }
  book.onclick=e=>{
   const b=e.target.closest('button')
@@ -43,6 +61,7 @@ $('cv').onclick=()=>window.print()
 mountNotes()
 const anchors={career:'timeline',lab:'spread',about:'bio',works:'menu'}
 function navigate(){
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close())
  const page=$('page'),key=location.hash.slice(1),anchor=anchors[key],wasHome=page.hidden
  page.hidden=true
  void page.offsetWidth
@@ -56,7 +75,7 @@ function navigate(){
  if(page.hidden)idleHero();else document.body.classList.remove('idle')
 }
 document.querySelectorAll('header a,#journey a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
- if(a.hash===location.hash){e.preventDefault();navigate()}
+ if(!a.hasAttribute("data-read")&&a.hash===location.hash){e.preventDefault();navigate()}
 }))
 window.onhashchange=navigate;navigate()
 const revealNodes=[...document.querySelectorAll('.band h2,.job,#bio p,#cards')]
@@ -75,8 +94,10 @@ function paintScroll(){
  prop(hero,'turn',out*4+'deg');prop(hero,'spin',out*130+'deg')
  revealNodes.forEach((el,i)=>{
   const cards=el.id==='cards'
-  const t=bottom?1:clamp((vh-positions[i])/(vh*(cards ? .54 : .27)))
-  const left=(1-t)**3
+  const t=bottom?1:clamp((vh-positions[i])/(vh*(cards ? .54 : el.classList.contains('job') ? .36 : .27)))
+  const job=el.classList.contains('job')
+  const left=job?(1-t)**2*(1+2*t):(1-t)**3
+  if(job)prop(el,'lag',left*14+'px')
   prop(el,'rise',left*(cards?54:34)+'px')
   prop(el,'vis',1-left*.87);prop(el,'line',1-left)
   if(cards){prop(el,'fan',left*90+'%');prop(el,'angle',left*16+'deg')}
@@ -239,7 +260,7 @@ function mountHorizon(){
  function camera(){
   if(!visible||!h||motion.matches)return
   const p=clamp((innerHeight-scene.getBoundingClientRect().top)/h)
-  vista.style.transform='scale('+(1+.075*(1-p)**2)+')'
+  vista.style.transform='scale('+(1+.12*(1-p)**2)+')'
  }
  function paint(ms){
   id=requestAnimationFrame(paint)
@@ -287,3 +308,32 @@ function mountHorizon(){
  motion.addEventListener('change',sync)
 }
 mountHorizon()
+
+// Reveal each line through a moving ink mask while keeping the paper still.
+function writeLines(node,delay,duration){
+ const lines=[...node.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE)
+ lines.forEach((text,i)=>{
+  const ink=document.createElement('span')
+  ink.className='inkLine'
+  text.replaceWith(ink);ink.append(text)
+  ink.animate([{maskPosition:'100% 0'},{maskPosition:'0% 0'}],
+   {duration,delay:delay+i*duration*.84,fill:'backwards',easing:'cubic-bezier(.32,.06,.34,1)'})
+ })
+}
+if(!motion.matches){
+ const title=document.querySelector('#name h1')
+ const name=title.textContent
+ title.setAttribute('aria-label',name);title.textContent=''
+ Array.from(name).forEach((letter,i)=>{
+  const glyph=document.createElement('span')
+  glyph.className='nameGlyph';glyph.textContent=letter;title.append(glyph)
+  glyph.animate([{opacity:0,translate:'0 .26em',rotate:'-6deg'},{opacity:1,translate:'0 -.022em',rotate:'1deg',offset:.72},{translate:'0 0',rotate:'0deg'}],{delay:60+i*85,duration:480,easing:'cubic-bezier(.22,.68,.24,1)',fill:'backwards'})
+ })
+ writeLines(document.querySelector('#name .motto'),350,480)
+ const end=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)return
+  end.disconnect()
+  if(!motion.matches)writeLines(entry.target,90,780)
+ })
+ end.observe(document.querySelector('#horizon h2'))
+}

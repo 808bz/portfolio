@@ -5,3 +5,7 @@ dist
 .claude/settings.local.json
 preview.cmd
 edit.cmd
+
+/studio/resumes/*
+!/studio/resumes/ai-product.pdf
+!/studio/resumes/growth.pdf

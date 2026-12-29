@@ -1,0 +1,20 @@
+const fs=require('node:fs'),path=require('node:path')
+const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8')
+const page=read('../dist/index.html')
+const pdfData=Object.fromEntries(['ai-product.pdf','growth.pdf'].map(file=>[
+ 'resumes/'+file,fs.readFileSync(path.join(__dirname,'resumes',file)).toString('base64')
+]))
+const site=page.slice(0,page.indexOf('</style><header>'))+read('studio.css')+'</style>'+read('hero.html')+
+ page.slice(page.indexOf('<div id="page"'),page.indexOf('<div id="menu">'))+read('works.html')+
+ page.slice(page.indexOf('<div id="journey">'))
+ .replace(/const pictures=[\s\S]*?const toolsAI=/,()=>read('studio.js').replace('/* localPDFs */{}',JSON.stringify(pdfData))+'\nconst toolsAI=')
+ .replace(/const dust=document.createElement[\s\S]*?\nmountBreeze\(\)/,'')
+ .replace("$('cv').onclick=()=>window.print()", "")
+ .replace('简历 / 保存 PDF ↓','查看简历 ↗')
+ .replace("header a,#journey", 'header a[href^="#"],#journey')
+ .replace('接下来，看看这些想法从哪里来','工作经历')
+if(!site.includes('const toolsAI=')||!site.includes('const desk='))throw Error('Invalid template')
+new Function(site.split('<script>')[1].split('</script>')[0])
+fs.copyFileSync(path.join(__dirname,'cb-review.jpg'),path.join(__dirname,'../dist/cb-review.jpg'))
+fs.writeFileSync(path.join(__dirname,'../dist/studio.html'),site)
+if(process.argv.includes('--homepage')) fs.writeFileSync(path.join(__dirname,'../dist/index.html'),site)
